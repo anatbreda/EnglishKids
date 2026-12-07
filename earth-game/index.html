@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מוקד החירום של כדור הארץ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a lively class game, urgent but friendly, read aloud by 5th graders.
+   IDEA: an emergency dispatch console - calls come in from nature, the class answers them.
+   PICTURE: a big Earth with a face that heals (grey and sad -> green and smiling) as missions are solved.
+   COLOUR and TYPE: night-navy console, siren red for alerts, healing green; Rubik, big and round.
+   LAYOUT: start -> board of 7 call cards -> mission (call / question / what happened) -> experiment -> finale. Scores fixed at the bottom. */
+:root{color-scheme:dark;--bg:#0c1830;--panel:#13244a;--panel2:#1a2f5c;--ink:#f4f7ff;--mute:#a9b8da;--red:#ff4b3e;--green:#2fd18b;--sea:#3aa6ff;--sun:#ffd23f;--line:#2a417a}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1d3a78 0%,var(--bg) 55%) fixed;color:var(--ink);font:18px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 20px}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.btn{background:var(--green);color:#062a1a;font-weight:800;font-size:20px;box-shadow:0 5px 0 #17905c}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #17905c}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 5px 0 #b3271d}
+.btn.ghost{background:var(--panel2);color:var(--ink);box-shadow:0 5px 0 #0a1530}
+.btn.small{font-size:16px;min-height:44px;padding:8px 14px}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,16px) 140px}
+.screen{display:none}.screen.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+h1{font-size:clamp(34px,5.5vw,64px);line-height:1.05;margin:0 0 10px;font-weight:900;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 12px;font-weight:900;text-wrap:balance}
+h3{font-size:22px;margin:0 0 8px}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+/* start */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,4vw,48px);align-items:center}
+.siren{display:inline-flex;align-items:center;gap:10px;background:rgba(255,75,62,.15);color:#ffb3ad;border:2px solid var(--red);padding:6px 14px;border-radius:99px;font-weight:800;margin-bottom:14px}
+.siren i{width:14px;height:14px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.lead{font-size:clamp(19px,2vw,23px);color:#dbe4ff;max-width:36em}
+.teams-set{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px;margin:18px 0}
+.count{display:flex;gap:8px;margin:8px 0 14px;flex-wrap:wrap}
+.count button{background:var(--panel2);font-weight:800;min-width:56px}
+.count button.on{background:var(--sun);color:#3a2a00}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.names input{font:inherit;font-size:17px;width:100%;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:#0b1730;color:var(--ink)}
+.earthbox{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto}
+.earthbox svg{width:100%;height:100%;display:block;overflow:visible}
+/* board */
+.health{display:flex;align-items:center;gap:14px;background:var(--panel);border:2px solid var(--line);border-radius:18px;padding:10px 16px}
+.health .mini{width:84px;height:84px;flex:none}
+.bar{height:22px;border-radius:99px;background:#0a1530;overflow:hidden;border:2px solid var(--line);min-width:180px}
+.bar b{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff8a3d,var(--sun),var(--green));transition:width 1.2s cubic-bezier(.2,.9,.3,1.2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{position:relative;text-align:start;background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:6px;min-height:170px;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-4px);border-color:var(--red)}
+.card .ic{font-size:52px;line-height:1}
+.card .t{font-size:23px;font-weight:800}
+.card .pl{color:var(--mute);font-size:16px}
+.card .st{position:absolute;top:14px;inset-inline-end:14px;font-size:14px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,75,62,.18);color:#ffb3ad}
+.card.done{border-color:var(--green);background:linear-gradient(160deg,#123d3a,var(--panel))}
+.card.done .st{background:rgba(47,209,139,.2);color:#8ff0c3}
+.card.lab .t::after{content:" + ניסוי";font-size:15px;color:var(--sun);font-weight:600}
+/* mission */
+.call{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:linear-gradient(135deg,#3a1220,var(--panel));border:3px solid var(--red);border-radius:24px;padding:clamp(18px,3vw,36px);animation:ring .5s 3}
+@keyframes ring{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.call .ic{font-size:clamp(80px,12vw,150px);line-height:1;filter:drop-shadow(0 8px 0 rgba(0,0,0,.3))}
+.quote{font-size:clamp(24px,3vw,36px);font-weight:800;line-height:1.25;margin:8px 0 16px}
+.step{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.step span{padding:6px 14px;border-radius:99px;background:var(--panel);color:var(--mute);font-size:15px;font-weight:600}
+.step span.on{background:var(--sun);color:#3a2a00}
+.q{font-size:clamp(24px,3vw,36px);font-weight:900;line-height:1.2;margin:0 0 18px;text-wrap:balance}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opt{display:flex;align-items:center;gap:14px;text-align:start;background:var(--panel);border:3px solid var(--line);font-size:clamp(18px,2vw,23px);font-weight:600;padding:16px;border-radius:18px;min-height:86px}
+.opt .n{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--sun);color:#3a2a00;font-weight:900;font-size:24px}
+.opt.ok{border-color:var(--green);background:#11402f;animation:pop .4s}
+.opt.no{border-color:var(--red);background:#40141a;opacity:.75}
+.opt.dim{opacity:.4}
+@keyframes pop{50%{transform:scale(1.04)}}
+.timer{display:flex;align-items:center;gap:12px;margin:0 0 16px;flex-wrap:wrap}
+.clock{font-size:34px;font-weight:900;min-width:70px;text-align:center;font-variant-numeric:tabular-nums}
+.clock.hot{color:var(--red);animation:blink .5s infinite}
+.who{margin-top:18px;background:var(--panel);border:2px dashed var(--green);border-radius:18px;padding:16px;display:none}
+.who.on{display:block;animation:in .3s}
+.whob{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.whob button{border:3px solid var(--line);background:var(--panel2);font-weight:800}
+.whob button.on{border-color:var(--green);background:#11402f}
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.box{background:var(--panel);border:2px solid var(--line);border-radius:20px;padding:20px}
+.box ul,.box ol{margin:0;padding-inline-start:22px}.box li{margin-bottom:10px}
+.box.do{border-color:var(--green)}.box.do li::marker{content:"✔  ";color:var(--green)}
+.il{margin-top:14px;background:#2a2a10;border:2px solid var(--sun);border-radius:16px;padding:14px 16px}
+.il b{color:var(--sun)}
+.nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:22px}
+/* lab */
+.lab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:18px}
+.lab ol li{font-size:20px;margin-bottom:12px}
+.big{font-size:clamp(70px,10vw,120px);font-weight:900;text-align:center;font-variant-numeric:tabular-nums;line-height:1}
+/* end */
+.podium{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.pod{display:flex;align-items:center;gap:14px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px 16px;font-size:22px;font-weight:800}
+.pod.first{border-color:var(--sun);background:#3a3110;font-size:28px}
+.pod .s{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.pledge{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pledge div{background:var(--panel);border:2px solid var(--green);border-radius:16px;padding:14px;font-weight:600}
+.conf{position:fixed;top:-20px;width:12px;height:18px;border-radius:3px;z-index:50;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+/* scoreboard */
+#score{position:fixed;inset-inline:0;bottom:0;z-index:20;background:rgba(8,16,34,.94);border-top:2px solid var(--line);padding:10px max(3vw,12px);display:none;gap:10px;justify-content:center;flex-wrap:wrap;backdrop-filter:blur(6px)}
+#score.on{display:flex}
+.tm{display:flex;align-items:center;gap:8px;background:var(--panel);border-radius:14px;padding:6px 8px 6px 12px;border-inline-start:6px solid var(--c)}
+.tm .nm{font-weight:800;font-size:16px;max-width:11em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm .pt{font-weight:900;font-size:24px;min-width:42px;text-align:center;font-variant-numeric:tabular-nums}
+.tm button{min-height:40px;min-width:40px;padding:0;background:var(--panel2);font-weight:900;font-size:20px;border-radius:10px}
+.tm .pt.bump{animation:pop .4s;color:var(--sun)}
+/* guide */
+.gd h3{color:var(--sun);margin-top:6px}
+.gd .box{margin-bottom:14px}
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.src{font-size:14px;color:var(--mute)}.src a{color:#9fd0ff}
+@media(max-width:860px){.hero,.cols,.lab{grid-template-columns:1fr}.roles{grid-template-columns:1fr}.earthbox{max-width:300px}}
+@media(max-width:600px){.opts,.names{grid-template-columns:1fr}.call{grid-template-columns:1fr;text-align:center}body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- START -->
+<section class="screen on" id="s-start"><div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="siren"><i></i> התקבלו 7 קריאות חירום</div>
+      <h1>מוקד החירום של כדור הארץ</h1>
+      <p class="lead">כדור הארץ חולה, ובני האדם גרמו לזה. היום אתם הצוות של המוקד: עונים על קריאות חירום מהטבע, מגלים מה קרה, ומוצאים איך עוזרים. כל משימה שתפתרו תרפא קצת את כדור הארץ.</p>
+      <div class="teams-set">
+        <h3>כמה קבוצות בכיתה?</h3>
+        <div class="count" id="count"></div>
+        <div class="names" id="names"></div>
+      </div>
+      <div class="tools">
+        <button class="btn" id="go">מתחילים במשמרת! ←</button>
+        <button class="btn ghost small" data-go="guide">מדריך למציגים</button>
+        <button class="btn ghost small" id="fs">מסך מלא</button>
+      </div>
+      <p class="mute" id="resume" style="margin-top:12px;display:none"></p>
+    </div>
+    <div class="earthbox" id="earth-big"></div>
+  </div>
+</div></section>
+
+<!-- GUIDE -->
+<section class="screen gd" id="s-guide"><div class="wrap">
+  <div class="top"><h2>מדריך למציגים</h2><button class="btn ghost small" data-go="start">→ חזרה</button></div>
+  <div class="roles">
+    <div class="box"><h3>מנחה 🎤</h3><p>קורא/ת את קריאת החירום ואת השאלה בקול, ונותן/ת לכיתה לחשוב.</p></div>
+    <div class="box"><h3>מומחה 🔬</h3><p>מסביר/ה "מה קרה כאן" ו"מה אפשר לעשות". מוביל/ה את הניסוי.</p></div>
+    <div class="box"><h3>מפעיל/ה 🖱️</h3><p>לוחץ/ת על המחשב, מפעיל/ה טיימר ומעדכן/ת ניקוד.</p></div>
+  </div>
+  <div class="box">
+    <h3>איך משחקים</h3>
+    <ol>
+      <li>מחלקים את הכיתה ל-2 עד 4 קבוצות. כל קבוצה בוחרת שם (או משאירים את השמות המוכנים).</li>
+      <li>בוחרים קריאה מהלוח. המנחה קורא/ת אותה בדרמטיות.</li>
+      <li>בשאלה, כל קבוצה מתייעצת ואז מראה את התשובה <b>באצבעות: 1, 2, 3 או 4</b>.</li>
+      <li>המפעיל/ה לוחץ/ת על התשובה הנכונה, ואז מסמן/ת אילו קבוצות צדקו. כל קבוצה שצדקה מקבלת 10 נקודות.</li>
+      <li>המומחה/ית מסביר/ה מה קרה ומה אפשר לעשות. לוחצים "המשימה הושלמה" וכדור הארץ מבריא.</li>
+    </ol>
+  </div>
+  <div class="box">
+    <h3>זמנים (בערך 13 דקות)</h3>
+    <p>פתיחה: דקה. כל משימה: דקה וחצי. ניסוי: 3 דקות. סיכום: דקה. <b>אם הזמן קצר, מדלגים על משימה או שתיים</b> ולוחצים "לסיום" בלוח.</p>
+  </div>
+  <div class="box">
+    <h3>להכין לניסוי (מגש אחד)</h3>
+    <p>קערה שקופה עם מים · שמן מאכל מעורבב עם כפית קקאו (שייראה כמו נפט) · כפית · ספוג · כדורי צמר גפן · נוצה (מחנות יצירה) · סבון כלים · מגבות נייר.</p>
+    <p class="mute">טיפ: מערבבים את השמן והקקאו בבית בכוס סגורה. מניחים מגבת מתחת לקערה.</p>
+  </div>
+  <div class="box">
+    <h3>לפני השיעור</h3>
+    <p>מעתיקים את הקובץ לדיסק-און-קי ובודקים אותו על מחשב הכיתה. הקובץ עובד גם בלי אינטרנט. הניקוד נשמר גם אם הדף נסגר בטעות.</p>
+  </div>
+</div></section>
+
+<!-- BOARD -->
+<section class="screen" id="s-board"><div class="wrap">
+  <div class="top">
+    <div><h2 style="margin:0">לוח קריאות החירום</h2><p class="mute" style="margin:0">בחרו קריאה לטיפול</p></div>
+    <div class="health"><div class="mini" id="earth-mini"></div><div><b>בריאות כדור הארץ: <span id="hp">0</span>%</b><div class="bar"><b id="hpbar"></b></div></div></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="nav"><button class="btn ghost small" data-go="start">→ למסך הפתיחה</button><button class="btn red small" id="toEnd">לסיום המשמרת 🏁</button></div>
+</div></section>
+
+<!-- MISSION -->
+<section class="screen" id="s-mission"><div class="wrap" id="mission"></div></section>
+
+<!-- LAB -->
+<section class="screen" id="s-lab"><div class="wrap">
+  <div class="siren"><i></i> עצירה לניסוי</div>
+  <h2>דליפת נפט בים! כמה קשה לנקות?</h2>
+  <p class="lead">גם נפט מזהם את הים. בפברואר 2021 דלפה זפת מספינה, והגיעה לרוב חופי הים התיכון של ישראל. החופים נסגרו, ומתנדבים ניקו אותם במשך שבועות. בואו נראה למה זה כל כך קשה.</p>
+  <div class="lab">
+    <div class="box"><ol>
+      <li>שופכים את ה"נפט" לקערת המים. <b>מה קורה לו?</b> (הוא צף ומתפשט על פני המים)</li>
+      <li>מתנדב/ת מהכיתה מנסה לאסוף אותו בכפית. יש 30 שניות!</li>
+      <li>מתנדב/ת נוסף/ת מנסה עם ספוג וצמר גפן. האם הצליח לנקות הכל?</li>
+      <li>טובלים נוצה בשמן ומעבירים בכיתה. מנסים לנקות אותה במים, ואחר כך עם טיפת סבון כלים.</li>
+    </ol>
+    <div class="il"><b>מסקנה:</b> קל מאוד ללכלך, וקשה מאוד לנקות, ואף פעם לא עד הסוף. נוצה ספוגה בשמן נדבקת, והציפור לא יכולה לעוף ולא לשמור על חום הגוף.</div></div>
+    <div class="box" style="text-align:center"><h3>טיימר ניקוי</h3><div class="big" id="labclock">30</div><p></p><button class="btn" id="labgo">הפעלה ▶</button></div>
+  </div>
+  <div class="nav"><span></span><button class="btn" id="labdone">סיימנו את הניסוי ←</button></div>
+</div></section>
+
+<!-- END -->
+<section class="screen" id="s-end"><div class="wrap">
+  <div class="hero">
+    <div>
+      <h1>המשמרת הסתיימה!</h1>
+      <p class="lead" id="endlead"></p>
+      <div class="podium" id="podium"></div>
+    </div>
+    <div class="earthbox" id="earth-end"></div>
+  </div>
+  <h2 style="margin-top:24px">ההבטחה שלנו לכדור הארץ</h2>
+  <p class="lead">כל קבוצה בוחרת דבר אחד שהיא מתחייבת לעשות כבר השבוע:</p>
+  <div class="pledge" id="pledge"></div>
+  <div class="nav"><button class="btn ghost small" data-go="board">→ חזרה ללוח</button><button class="btn ghost small" id="reset">משחק חדש</button></div>
+  <p class="src" style="margin-top:28px">מקורות לנתונים: הארגון המטאורולוגי העולמי WMO (טמפרטורות 2024), Global Forest Watch / WRI (אובדן יערות 2024), USGS (חלוקת המים בכדור הארץ), רשות הטבע והגנים וקק"ל (צבי ים, אגמון החולה), IUCN ומחקרים על העגולשון שחור-הגחון, דו"חות על מפלס ים המלח ובולענים.</p>
+</div></section>
+
+<div id="score"></div>
+
+<script>
+{
+const MS=[
+{id:'sea',ic:'🐢',t:'הים בסכנה',pl:'חוף הים התיכון',lab:true,
+ call:'"מצאנו על החוף צב ים חלש. בבטן שלו יש שקיות ניילון!"',
+ q:'למה צבי ים בולעים שקיות ניילון?',
+ o:['הם אוהבים את הטעם של פלסטיק','שקית שצפה במים נראית כמו מדוזה, האוכל שלהם','הם מנסים לנקות את הים','השקיות עוזרות להם לצוף'],a:1,
+ w:['שקית ניילון שצפה במים נראית בדיוק כמו מדוזה, אחד המאכלים של צבי ים.','חוקרים צילמו צב ים ששוחה אל שקית כאילו היא טרף. ועוד: פלסטיק שנמצא הרבה זמן בים מתכסה באצות ומקבל ריח של אוכל.','הפלסטיק נתקע במערכת העיכול. הצב מרגיש שבע, אבל לא מקבל אוכל אמיתי.'],
+ il:'בחופי ישראל מטילים ביצים שני מינים של צבי ים: החומית והצב הירוק. הצב הירוק נמצא בסכנת הכחדה חמורה.',
+ d:['להשתמש בשקית רב-פעמית','לא להשאיר זבל בחוף, ואפילו לאסוף זבל של אחרים','לוותר על קשיות וכלים חד-פעמיים']},
+{id:'forest',ic:'🌳',t:'היער נעלם',pl:'יערות הגשם באמזונס',
+ call:'"כל יום נעלם כאן עוד יער. בעלי החיים נשארים בלי בית!"',
+ q:'בשנת 2024 נעלם בעולם הרבה יער גשם טרופי עתיק. בערך כמה?',
+ o:['מגרש כדורגל אחד בכל יום','מגרש כדורגל אחד בכל שעה','18 מגרשי כדורגל בכל דקה','לא נעלם יער בכלל'],a:2,
+ w:['עצים קולטים פחמן דו-חמצני מהאוויר ומשחררים חמצן. בלי יער יש יותר גזי חממה באוויר.','היער הוא הבית של אינספור בעלי חיים וצמחים. כשכורתים או שורפים אותו, הם נשארים בלי בית.','שורשי העצים מחזיקים את האדמה. בלי עצים, הגשם סוחף את האדמה.','ב-2024 הרבה מהיער נשרף. רוב השריפות הודלקו בידי אדם כדי לפנות שטח לחקלאות, והחום והיובש עזרו להן להתפשט.'],
+ d:['למחזר נייר ולכתוב על שני צדי הדף','לשתול עצים ולשמור עליהם','לא לבזבז נייר ומוצרי עץ']},
+{id:'air',ic:'🏭',t:'האוויר מזוהם',pl:'העיר הגדולה',
+ call:'"השמיים אפורים, קשה לנשום, וכדור הארץ הולך ומתחמם!"',
+ q:'מה יוצא לאוויר כששורפים דלק במכוניות ובתחנות כוח?',
+ o:['חמצן נקי','פחמן דו-חמצני: גז שעוטף את כדור הארץ כמו שמיכה ושומר את החום','קרח','שום דבר, הדלק פשוט נעלם'],a:1,
+ w:['שריפת דלק (בנזין, סולר, פחם וגז) משחררת פחמן דו-חמצני, וגם עשן ומזהמים שאנחנו נושמים.','פחמן דו-חמצני הוא "גז חממה": הוא שומר את חום השמש קרוב לכדור הארץ, כמו שמיכה. ככל שיש ממנו יותר, כדור הארץ מתחמם.','בשנת 2024 נשבר שיא: היא הייתה החמה ביותר שנמדדה עד אז, בערך 1.55 מעלות יותר מלפני עידן המפעלים. וכל 10 השנים מ-2015 עד 2024 היו 10 השנים החמות ביותר שנמדדו עד אז.'],
+ d:['ללכת ברגל, לרכוב על אופניים או לנסוע באוטובוס וברכבת','לכבות אורות ומכשירים שלא משתמשים בהם','לעודד אנרגיה מהשמש']},
+{id:'water',ic:'💧',t:'המים בסכנה',pl:'נחל הקישון',
+ call:'"הדגים נעלמו מהנחל, והמים מסריחים!"',
+ q:'מכל המים שיש בכדור הארץ, כמה הם מים מתוקים (לא מלוחים)?',
+ o:['בערך חצי','בערך רבע','רק בערך 3%','כמעט הכל'],a:2,
+ w:['רוב המים בכדור הארץ מלוחים, בים ובאוקיינוס. רק כ-3% מתוקים, ורובם קפואים בקרחונים או חבויים עמוק מתחת לאדמה.','רק חלק קטנטן נמצא בנהרות, באגמים ובמי תהום שאפשר להשתמש בהם. לכן כל זיהום של מקור מים הוא בעיה גדולה.','נחל הקישון היה במשך שנים אחד הנחלים המזוהמים בישראל: מפעלים הזרימו אליו פסולת כימית ושפכים. אחרי שהפחיתו מאוד את הזיהום והתחילו לשקם אותו, חזרו אליו דגים, ציפורים וצבים.'],
+ d:['לא לשפוך שמן, צבע או כימיקלים לכיור','לחסוך במים: מקלחת קצרה, לסגור את הברז בזמן צחצוח שיניים','לא לזרוק זבל לנחלים ולים']},
+{id:'light',ic:'💡',t:'יותר מדי אור',pl:'חוף הים, באמצע הלילה',
+ call:'"גורי צבים בקעו מהביצים, והם הולכים לכיוון הכביש במקום לים!"',
+ q:'כשגורי צבי ים בוקעים בלילה, איך הם יודעים לאן ללכת?',
+ o:['ההורים מחכים להם ומראים את הדרך','הם הולכים לכיוון המקום הכי מואר','הם הולכים לכיוון הכי חם','הם הולכים לכיוון הרעש'],a:1,
+ w:['בחוף טבעי, הכיוון הכי מואר בלילה הוא הים, שמשקף את אור הירח והכוכבים. הגורים זוחלים אליו.','אבל אורות של בתים, כבישים ומלונות מבלבלים אותם, והם הולכים לכיוון היבשה. שם הם מתעייפים, מתייבשים או נטרפים.','לזה קוראים "זיהום אור": יותר מדי תאורה בלילה. הוא מבלבל גם ציפורים נודדות ובעלי חיים שפעילים בלילה.'],
+ il:'בישראל צבי ים מטילים ביצים בקיץ, ממאי עד אוגוסט. פקחי רשות הטבע והגנים ומתנדבים מעבירים קינים למקומות מוגנים. מחקר מצא שהצבים מעדיפים להטיל ביצים בחופים חשוכים.',
+ d:['לכבות אורות מיותרים בלילה','לכוון תאורה כלפי מטה ולא לשמיים','לא להאיר בפנס על חוף הים בלילה בקיץ']},
+{id:'hula',ic:'🐸',t:'האגם שנעלם',pl:'עמק החולה',
+ call:'"פעם היה כאן אגם גדול. לאן הוא נעלם?"',
+ q:'בשנות ה-50 ייבשו את אגם החולה. מה קרה לצפרדע מיוחדת בשם עגולשון שחור-גחון?',
+ o:['היא עברה לגור בכנרת','היא הוכרזה כנכחדת, ואחרי שנים רבות נמצאה שוב','היא גדלה והפכה לענקית','לא קרה לה כלום'],a:1,
+ w:['בין 1951 ל-1958 ייבשו את אגם החולה והביצות סביבו, כדי להילחם במלריה ולקבל אדמה לחקלאות.','עשרות מינים של בעלי חיים וצמחים נעלמו מהאזור. ב-1996 העגולשון הוכרז כנכחד: הדו-חיים הראשון בעולם שהוכרז רשמית ככזה.','ב-1994 הציפו מחדש חלק מהעמק ויצרו את אגמון החולה. ב-2011 פקח מצא עגולשון חי! היום קוראים לו "מאובן חי", והוא עדיין בסכנת הכחדה חמורה.'],
+ il:'היום עוברים באגמון החולה עשרות אלפי עגורים בדרכם לאפריקה, ורבים מהם נשארים שם כל החורף. כך נראה תיקון של נזק.',
+ d:['לשמור על ביצות, נחלים ושטחים פתוחים','לא לפגוע בבעלי חיים ובצמחים בטבע','לזכור: לשמור על הטבע קל יותר מלתקן אותו אחר כך']},
+{id:'dead',ic:'🧂',t:'הים שמתכווץ',pl:'ים המלח',
+ call:'"בורות ענקיים נפתחים פתאום באדמה, ליד החוף!"',
+ q:'בכמה יורד מפלס המים בים המלח בכל שנה?',
+ o:['בערך סנטימטר אחד','בערך 10 סנטימטרים','יותר ממטר, בערך הגובה של ילד בכיתה א\'','הוא בכלל לא יורד, הוא עולה'],a:2,
+ w:['ים המלח הוא המקום הנמוך ביותר ביבשה בעולם: בערך 440 מטר מתחת לפני הים. והוא הולך ונמוך.','הסיבה: את מי נהר הירדן, שזרמו פעם לים המלח, לוקחים היום לשתייה ולחקלאות. בנוסף, מפעלים מאדים מים מהים כדי להפיק ממנו מינרלים.','כשהים נסוג, מים מתוקים מתחת לאדמה ממיסים שכבות מלח, והאדמה קורסת. כך נוצרו לאורך החוף אלפי בולענים, יותר מ-6,000.'],
+ d:['לחסוך במים בבית ובגינה','לספר לאחרים על הבעיה','מדענים בודקים רעיונות להזרים לים המלח מים מים סוף, ויש על זה ויכוח']}
+];
+const TC=['#ff7a59','#3aa6ff','#2fd18b','#c78bff'];
+const DEF=['הצבים','העגורים','הצפרדעים','הארזים'];
+const PLEDGE=['שקית ובקבוק רב-פעמיים','לכבות אור ביציאה מהחדר','מקלחת קצרה','לכתוב על שני צדי הדף','ללכת ברגל או באופניים','לאסוף זבל בטיול או בחוף','לא לשפוך שמן לכיור','להפריד פסולת למחזור'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={n:3,names:DEF.slice(),scores:[0,0,0,0],done:[]};
+try{const x=JSON.parse(localStorage.getItem('earth-game')||'null');if(x&&x.names)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem('earth-game',JSON.stringify(S))}catch(e){}};
+const hp=()=>Math.round(30+70*S.done.length/MS.length);
+
+/* sound */
+let AC=null,mute=false;
+function tone(f,t0,d,type='sine',v=.18){if(mute)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime+t0);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+t0+d);o.connect(g).connect(AC.destination);o.start(AC.currentTime+t0);o.stop(AC.currentTime+t0+d+.05)}catch(e){}}
+const snd={
+ siren(){for(let i=0;i<4;i++){tone(880,i*.36,.18,'square',.07);tone(660,i*.36+.18,.18,'square',.07)}},
+ ok(){[523,659,784,1047].forEach((f,i)=>tone(f,i*.1,.25,'triangle'))},
+ no(){tone(180,0,.45,'sawtooth',.12)},
+ tick(){tone(1200,0,.06,'square',.06)},
+ heal(){[392,523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.08,.3,'sine',.14))},
+ end(){tone(440,0,.3,'triangle');tone(440,.25,.12,'triangle');tone(660,.4,.7,'triangle')}
+};
+
+/* earth picture: h = 0..100 */
+function mix(a,b,t){const p=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16));const A=p(a),B=p(b);return'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')'}
+let EID=0;
+function earth(h,face=true){const u=++EID;const t=Math.max(0,Math.min(1,h/100));
+ const sea=mix('#7a7f8c','#2f8ee0',t),sea2=mix('#4b4f5a','#1a5fb4',t),land=mix('#9a8660','#3fc06e',t),land2=mix('#6f5f40','#22914c',t);
+ const m=-14+40*t;/* mouth curve */
+ const smog=(1-t)*.75;
+ return `<svg viewBox="-120 -120 240 240" role="img" aria-label="כדור הארץ, בריאות ${Math.round(h)} אחוז">
+ <defs><radialGradient id="g${u}" cx="-.3" cy="-.35" r="1.2"><stop offset="0" stop-color="${sea}"/><stop offset="1" stop-color="${sea2}"/></radialGradient>
+ <clipPath id="c${u}"><circle r="100"/></clipPath></defs>
+ <ellipse cx="0" cy="112" rx="80" ry="8" fill="#000" opacity=".25"/>
+ <circle r="${104+8*t}" fill="${mix('#555555','#7fe3ff',t)}" opacity="${.12+.25*t}"/>
+ <circle r="100" fill="url(#g${u})"/>
+ <g clip-path="url(#c${u})" fill="${land}" stroke="${land2}" stroke-width="3">
+  <path d="M-95-40C-70-75-30-80-20-60s-5 30-25 35-15 30-35 40-40-10-45-25z"/>
+  <path d="M10-95c30-10 60 5 70 30s-10 30-30 25-15 20-35 15-25-40-5-70z"/>
+  <path d="M30 30c25-5 50 10 45 35s-30 35-50 25-20-55 5-60z"/>
+  <path d="M-70 45c15-10 35 0 35 20s-10 40-25 40-30-45-10-60z"/>
+ </g>
+ <path d="M-62-62A88 88 0 0 1 10-88" stroke="#fff" stroke-width="7" fill="none" opacity=".35" stroke-linecap="round"/>
+ ${face?`<g fill="#10203d"><ellipse cx="-30" cy="-8" rx="9" ry="${t<.35?4:11}"/><ellipse cx="30" cy="-8" rx="9" ry="${t<.35?4:11}"/></g>
+ <circle cx="-27" cy="-12" r="3" fill="#fff" opacity="${t<.35?0:1}"/><circle cx="33" cy="-12" r="3" fill="#fff" opacity="${t<.35?0:1}"/>
+ <path d="M-26 28Q0 ${28+m} 26 28" stroke="#10203d" stroke-width="7" fill="none" stroke-linecap="round"/>
+ <g fill="#ff7a8a" opacity="${t*.6}"><ellipse cx="-52" cy="18" rx="11" ry="7"/><ellipse cx="52" cy="18" rx="11" ry="7"/></g>
+ ${t<.5?`<path d="M58-48q6 12 0 18q-6-6 0-18z" fill="#8fd3ff" opacity="${1-t*2}"/>`:''}`:''}
+ <g fill="#8a8f99" opacity="${smog}"><ellipse cx="-60" cy="-78" rx="40" ry="16"/><ellipse cx="-25" cy="-88" rx="34" ry="14"/><ellipse cx="55" cy="80" rx="42" ry="15"/><ellipse cx="85" cy="-60" rx="26" ry="11"/></g>
+ </svg>`}
+
+/* navigation */
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+ $('#score').classList.toggle('on',id!=='start'&&id!=='guide');
+ if(id==='board')board();if(id==='end')finale();if(id==='start')start();
+ window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+
+/* start */
+function start(){
+ $('#earth-big').innerHTML=earth(20);
+ $('#count').innerHTML=[2,3,4].map(n=>`<button class="${n===S.n?'on':''}" data-n="${n}">${n} קבוצות</button>`).join('');
+ $('#names').innerHTML=S.names.slice(0,S.n).map((v,i)=>`<input aria-label="שם קבוצה ${i+1}" data-i="${i}" value="${esc(v)}" style="border-inline-start:6px solid ${TC[i]}">`).join('');
+ const r=$('#resume');if(S.done.length){r.style.display='block';r.textContent=`יש משחק שמור: ${S.done.length} משימות הושלמו. לחיצה על "מתחילים" ממשיכה ממנו. ל"משחק חדש" עברו למסך הסיום.`}else r.style.display='none';
+}
+$('#count').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;S.n=+b.dataset.n;save();start();scores()});
+$('#names').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null){S.names[i]=e.target.value||DEF[i];save();scores()}});
+$('#go').onclick=()=>{snd.siren();go('board')};
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+
+/* scores */
+function scores(bump){
+ $('#score').innerHTML=S.names.slice(0,S.n).map((v,i)=>`<div class="tm" style="--c:${TC[i]}"><span class="nm">${esc(v)}</span><button data-s="${i}" data-d="-10" aria-label="הורדת 10 נקודות">−</button><span class="pt${bump===i?' bump':''}">${S.scores[i]}</span><button data-s="${i}" data-d="10" aria-label="הוספת 10 נקודות">+</button></div>`).join('')+`<button class="btn ghost small" id="mute" aria-label="צליל">${mute?'🔇':'🔊'}</button>`;
+}
+$('#score').addEventListener('click',e=>{if(e.target.id==='mute'){mute=!mute;scores();return}const b=e.target.closest('[data-s]');if(!b)return;const i=+b.dataset.s;S.scores[i]=Math.max(0,S.scores[i]+ +b.dataset.d);save();scores(i);if(+b.dataset.d>0)snd.tick()});
+
+/* board */
+function board(){
+ $('#earth-mini').innerHTML=earth(hp());$('#hp').textContent=hp();
+ requestAnimationFrame(()=>$('#hpbar').style.width=hp()+'%');
+ $('#grid').innerHTML=MS.map((m,i)=>{const d=S.done.includes(m.id);return `<button class="card${d?' done':''}${m.lab?' lab':''}" data-m="${i}"><span class="st">${d?'טופל ✓':'קריאה פתוחה'}</span><span class="ic">${m.ic}</span><span class="t">${m.t}</span><span class="pl">📍 ${m.pl}</span></button>`}).join('');
+}
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)mission(+b.dataset.m,0)});
+$('#toEnd').onclick=()=>go('end');
+
+/* mission */
+let cur=0,timer=null,right=new Set();
+function steps(k){return `<div class="step">${['קריאת חירום','שאלה','מה קרה כאן?'].map((s,i)=>`<span class="${i===k?'on':''}">${i+1}. ${s}</span>`).join('')}</div>`}
+function mission(i,k){cur=i;clearInterval(timer);const m=MS[i],el=$('#mission');go('mission');
+ if(k===0){snd.siren();el.innerHTML=steps(0)+`<div class="call"><div class="ic">${m.ic}</div><div><div class="siren"><i></i> קריאת חירום · ${m.pl}</div><div class="quote">${m.call}</div><button class="btn red" id="next">מקבלים את הקריאה ←</button></div></div><div class="nav"><button class="btn ghost small" data-go="board">→ ללוח</button></div>`;
+  $('#next').onclick=()=>mission(i,1)}
+ if(k===1){right=new Set();el.innerHTML=steps(1)+`<div class="q">${m.q}</div><div class="timer"><button class="btn ghost small" id="tgo">⏱️ 20 שניות לחשוב</button><span class="clock" id="clock"></span><span class="mute">כל קבוצה מראה את התשובה באצבעות</span></div>
+  <div class="opts">${m.o.map((o,j)=>`<button class="opt" data-o="${j}"><span class="n">${j+1}</span><span>${o}</span></button>`).join('')}</div>
+  <div class="who" id="who"><b>אילו קבוצות צדקו? (כל אחת מקבלת 10 נקודות)</b><div class="whob">${S.names.slice(0,S.n).map((v,t)=>`<button data-w="${t}" style="border-inline-start:8px solid ${TC[t]}">${esc(v)}</button>`).join('')}</div><button class="btn" id="next">מה קרה כאן? ←</button></div>
+  <div class="nav"><button class="btn ghost small" id="back">→ חזרה לקריאה</button></div>`;
+  $('#back').onclick=()=>mission(i,0);
+  $('#tgo').onclick=()=>{let n=20;clearInterval(timer);const c=$('#clock');c.textContent=n;c.classList.remove('hot');timer=setInterval(()=>{n--;c.textContent=n;if(n<=5&&n>0){c.classList.add('hot');snd.tick()}if(n<=0){clearInterval(timer);c.textContent='זמן!';snd.no()}},1000)};
+  el.querySelector('.opts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||el.querySelector('.opt.ok'))return;clearInterval(timer);const j=+b.dataset.o;
+   el.querySelectorAll('.opt').forEach((x,q)=>x.classList.add(q===m.a?'ok':q===j?'no':'dim'));j===m.a?snd.ok():(snd.no(),setTimeout(snd.ok,500));$('#who').classList.add('on');$('#who').scrollIntoView({behavior:'smooth',block:'nearest'})};
+  el.querySelector('.whob').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const t=+b.dataset.w;
+   if(right.has(t)){right.delete(t);S.scores[t]=Math.max(0,S.scores[t]-10)}else{right.add(t);S.scores[t]+=10;snd.tick()}b.classList.toggle('on',right.has(t));save();scores(t)};
+  $('#next').onclick=()=>mission(i,2)}
+ if(k===2){el.innerHTML=steps(2)+`<h2>${m.ic} ${m.t}: מה קרה כאן?</h2><div class="cols"><div class="box"><ul>${m.w.map(x=>`<li>${x}</li>`).join('')}</ul>${m.il?`<div class="il"><b>בישראל:</b> ${m.il}</div>`:''}</div>
+  <div class="box do"><h3>מה אנחנו יכולים לעשות?</h3><ul>${m.d.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
+  <div class="nav"><button class="btn ghost small" id="back">→ חזרה לשאלה</button><button class="btn" id="fin">${m.lab?'לניסוי! 🧪':'המשימה הושלמה ✓'}</button></div>`;
+  $('#back').onclick=()=>mission(i,1);
+  $('#fin').onclick=()=>{if(m.lab){go('lab');return}complete()}}
+}
+function complete(){const m=MS[cur];if(!S.done.includes(m.id))S.done.push(m.id);save();snd.heal();go('board');
+ if(S.done.length===MS.length)setTimeout(()=>go('end'),1800)}
+
+/* lab */
+let lt=null;
+$('#labgo').onclick=()=>{let n=30;clearInterval(lt);const c=$('#labclock');c.textContent=n;lt=setInterval(()=>{n--;c.textContent=n;if(n<=5&&n>0)snd.tick();if(n<=0){clearInterval(lt);c.textContent='די!';snd.no()}},1000)};
+$('#labdone').onclick=()=>{clearInterval(lt);$('#labclock').textContent='30';complete()};
+
+/* end */
+function finale(){
+ $('#earth-end').innerHTML=earth(hp());
+ const t=S.names.slice(0,S.n).map((v,i)=>({v,s:S.scores[i],c:TC[i]})).sort((a,b)=>b.s-a.s);
+ const top=t.filter(x=>x.s===t[0].s);
+ $('#endlead').textContent=`טיפלתם ב-${S.done.length} מתוך ${MS.length} קריאות, ובריאות כדור הארץ עלתה ל-${hp()}%. `+(t[0].s>0?(top.length>1?'יש תיקו בראש הטבלה!':`הקבוצה המנצחת: ${top[0].v}!`):'');
+ $('#podium').innerHTML=t.map((x,i)=>`<div class="pod${x.s===t[0].s&&x.s>0?' first':''}" style="border-inline-start:8px solid ${x.c}"><span>${x.s===t[0].s&&x.s>0?'🏆':'⭐'}</span><span>${esc(x.v)}</span><span class="s">${x.s}</span></div>`).join('');
+ $('#pledge').innerHTML=PLEDGE.map(x=>`<div>🌱 ${x}</div>`).join('');
+ snd.end();
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<70;i++){const d=document.createElement('i');d.className='conf';d.style.left=Math.random()*100+'vw';d.style.background=['#ffd23f','#2fd18b','#3aa6ff','#ff7a59','#c78bff'][i%5];d.style.animationDuration=2+Math.random()*2.5+'s';d.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),5000)}
+}
+$('#reset').onclick=()=>{S.scores=[0,0,0,0];S.done=[];save();go('start')};
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#s-start').classList.contains('on'))go('board')});
+scores();start();
+}
+</script>
+</body>
+</html>
