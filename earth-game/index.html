@@ -59,10 +59,11 @@ p{margin:0 0 12px}
 .card .ic{font-size:52px;line-height:1}
 .card .t{font-size:23px;font-weight:800}
 .card .pl{color:var(--mute);font-size:16px}
-.card .st{position:absolute;top:14px;inset-inline-end:14px;font-size:14px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,75,62,.18);color:#ffb3ad}
+.card .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.card .st{flex:none;white-space:nowrap;font-size:14px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,75,62,.18);color:#ffb3ad}
 .card.done{border-color:var(--green);background:linear-gradient(160deg,#123d3a,var(--panel))}
 .card.done .st{background:rgba(47,209,139,.2);color:#8ff0c3}
-.card.lab .t::after{content:" + ניסוי";font-size:15px;color:var(--sun);font-weight:600}
+.card.haslab .t::after{content:" + ניסוי";font-size:15px;color:var(--sun);font-weight:600}
 /* mission */
 .call{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:linear-gradient(135deg,#3a1220,var(--panel));border:3px solid var(--red);border-radius:24px;padding:clamp(18px,3vw,36px);animation:ring .5s 3}
 @keyframes ring{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -361,7 +362,7 @@ $('#score').addEventListener('click',e=>{if(e.target.id==='mute'){mute=!mute;sco
 function board(){
  $('#earth-mini').innerHTML=earth(hp());$('#hp').textContent=hp();
  requestAnimationFrame(()=>$('#hpbar').style.width=hp()+'%');
- $('#grid').innerHTML=MS.map((m,i)=>{const d=S.done.includes(m.id);return `<button class="card${d?' done':''}${m.lab?' lab':''}" data-m="${i}"><span class="st">${d?'טופל ✓':'קריאה פתוחה'}</span><span class="ic">${m.ic}</span><span class="t">${m.t}</span><span class="pl">📍 ${m.pl}</span></button>`}).join('');
+ $('#grid').innerHTML=MS.map((m,i)=>{const d=S.done.includes(m.id);return `<button class="card${d?' done':''}${m.lab?' haslab':''}" data-m="${i}"><span class="hd"><span class="ic">${m.ic}</span><span class="st">${d?'טופל ✓':'קריאה פתוחה'}</span></span><span class="t">${m.t}</span><span class="pl">📍 ${m.pl}</span></button>`}).join('');
 }
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)mission(+b.dataset.m,0)});
 $('#toEnd').onclick=()=>go('end');
