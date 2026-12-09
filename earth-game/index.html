@@ -36,7 +36,8 @@ p{margin:0 0 12px}
 .tools{display:flex;gap:8px;flex-wrap:wrap}
 /* start */
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(16px,4vw,48px);align-items:center}
-.topic{font-size:clamp(24px,3vw,34px);font-weight:900;color:var(--green);line-height:1.15;margin:0 0 14px;padding-bottom:10px;border-bottom:3px solid var(--green);display:inline-block}
+.earthcol{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vw,24px)}
+.topic{font-size:clamp(26px,3.2vw,40px);font-weight:900;color:var(--green);line-height:1.15;text-align:center;text-wrap:balance;padding-bottom:10px;border-bottom:3px solid var(--green)}
 .siren{display:inline-flex;align-items:center;gap:10px;background:rgba(255,75,62,.15);color:#ffb3ad;border:2px solid var(--red);padding:6px 14px;border-radius:99px;font-weight:800;margin-bottom:14px}
 .siren i{width:14px;height:14px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.2}}
@@ -122,7 +123,7 @@ p{margin:0 0 12px}
 .gd .box{margin-bottom:14px}
 .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .src{font-size:14px;color:var(--mute)}.src a{color:#9fd0ff}
-@media(max-width:860px){.hero,.cols,.lab{grid-template-columns:1fr}.roles{grid-template-columns:1fr}.earthbox{max-width:300px}}
+@media(max-width:860px){.earthcol{order:-1}.hero,.cols,.lab{grid-template-columns:1fr}.roles{grid-template-columns:1fr}.earthbox{max-width:300px}}
 @media(max-width:600px){.opts,.names{grid-template-columns:1fr}.call{grid-template-columns:1fr;text-align:center}body{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -133,7 +134,6 @@ p{margin:0 0 12px}
 <section class="screen on" id="s-start"><div class="wrap">
   <div class="hero">
     <div>
-      <div class="topic">השפעת האדם על הסביבה</div>
       <div class="siren"><i></i> התקבלו 7 קריאות חירום</div>
       <h1>מוקד החירום של כדור הארץ</h1>
       <p class="lead">כדור הארץ חולה, ובני האדם גרמו לזה. היום אתם הצוות של המוקד: עונים על קריאות חירום מהטבע, מגלים מה קרה, ומוצאים איך עוזרים. כל משימה שתפתרו תרפא קצת את כדור הארץ.</p>
@@ -149,7 +149,8 @@ p{margin:0 0 12px}
       </div>
       <p class="mute" id="resume" style="margin-top:12px;display:none"></p>
     </div>
-    <div class="earthbox" id="earth-big"></div>
+    <div class="earthcol"><div class="topic">השפעת האדם על הסביבה</div>
+    <div class="earthbox" id="earth-big"></div></div>
   </div>
 </div></section>
 
