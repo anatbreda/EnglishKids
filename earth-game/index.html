@@ -77,7 +77,6 @@ p{margin:0 0 12px}
 .card .st{flex:none;white-space:nowrap;font-size:14px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,75,62,.18);color:#ffb3ad}
 .card.done{border-color:var(--green);background:linear-gradient(160deg,#123d3a,var(--panel))}
 .card.done .st{background:rgba(47,209,139,.2);color:#8ff0c3}
-.card.haslab .t::after{content:" + סרטון";font-size:15px;color:var(--sun);font-weight:600}
 /* mission */
 .call{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:linear-gradient(135deg,#3a1220,var(--panel));border:3px solid var(--red);border-radius:24px;padding:clamp(18px,3vw,36px);animation:ring .5s 3}
 @keyframes ring{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -200,7 +199,7 @@ p{margin:0 0 12px}
   <div class="kicker">עבודה במדעים · כיתה ה'</div>
   <h1 class="topic">השפעת האדם על הסביבה</h1>
   <div class="orbit" id="orbit"><div class="ring"></div><div class="earthbox" id="earth-big"></div></div>
-  <div class="tools"><button class="btn" data-go="start">בואו נתחיל ←</button><button class="btn ghost small" id="fs">מסך מלא</button></div>
+  <div class="tools"><button class="btn" data-go="clip">בואו נתחיל ←</button><button class="btn ghost small" id="fs">מסך מלא</button></div>
 </div></section>
 
 <!-- START -->
@@ -218,6 +217,7 @@ p{margin:0 0 12px}
         <button class="btn" id="go">מתחילים במשמרת! ←</button>
         <button class="btn ghost small" data-go="guide">מדריך למציגים</button>
         <button class="btn ghost small" data-go="cover">→ לשער</button>
+        <button class="btn ghost small" data-go="clip">🎬 לסרטון</button>
       </div>
       <p class="mute" id="resume" style="margin-top:12px;display:none"></p>
     </div>
@@ -247,7 +247,7 @@ p{margin:0 0 12px}
   </div>
   <div class="box">
     <h3>הסרטון</h3>
-    <p>סרטון מונפש של כדקה, עם מוזיקה: כך האדם שינה את כדור הארץ מ-1800 ועד היום, ומה אפשר לעשות. הוא מתנגן לבד ומקריא את הכתוביות בקול של המחשב. אם במחשב אין קול בעברית, יופיע על זה הסבר מתחת לסרטון, ואז אחד המציגים מקריא את הכתוביות. כדאי לבדוק את זה מראש על מחשב הכיתה. אפשר לעצור, לחזור ולדלג עם הכפתורים שמתחת לסרטון. הוא עובד גם בלי אינטרנט.</p>
+    <p>הסרטון מתחיל מיד אחרי שקף השער, כשלוחצים "בואו נתחיל". זה סרטון מונפש של כדקה, עם מוזיקה: כך האדם שינה את כדור הארץ מ-1800 ועד היום, ומה אפשר לעשות. הוא מתנגן לבד ומקריא את הכתוביות בקול של המחשב. אם במחשב אין קול בעברית, יופיע על זה הסבר מתחת לסרטון, ואז אחד המציגים מקריא את הכתוביות. כדאי לבדוק את זה מראש על מחשב הכיתה. אפשר לעצור, לחזור ולדלג עם הכפתורים שמתחת לסרטון. הוא עובד גם בלי אינטרנט.</p>
   </div>
   <div class="box">
     <h3>לפני השיעור</h3>
@@ -284,7 +284,7 @@ p{margin:0 0 12px}
     </div>
     <p class="mute" id="cnote" style="display:none;text-align:center;margin-top:10px"></p>
   </div>
-  <div class="nav" style="margin-top:14px"><button class="btn ghost small" id="cback">→ חזרה</button><button class="btn" id="cdone">ממשיכים ←</button></div>
+  <div class="nav" style="margin-top:14px"><button class="btn ghost small" id="cback">→ לשער</button><button class="btn" id="cdone">ממשיכים למשחק ←</button></div>
 </div></section>
 
 <!-- END -->
@@ -309,7 +309,7 @@ p{margin:0 0 12px}
 <script>
 {
 const MS=[
-{id:'sea',ic:'🐢',t:'הים בסכנה',pl:'חוף הים התיכון',lab:true,
+{id:'sea',ic:'🐢',t:'הים בסכנה',pl:'חוף הים התיכון',
  call:'"מצאנו על החוף צב ים חלש. בבטן שלו יש שקיות ניילון!"',
  q:'למה צבי ים בולעים שקיות ניילון?',
  o:['הם אוהבים את הטעם של פלסטיק','שקית שצפה במים נראית כמו מדוזה, האוכל שלהם','הם מנסים לנקות את הים','השקיות עוזרות להם לצוף'],a:1,
@@ -440,7 +440,7 @@ $('#score').addEventListener('click',e=>{if(e.target.id==='mute'){mute=!mute;sco
 function board(){
  $('#earth-mini').innerHTML=earth(hp());$('#hp').textContent=hp();
  requestAnimationFrame(()=>$('#hpbar').style.width=hp()+'%');
- $('#grid').innerHTML=MS.map((m,i)=>{const d=S.done.includes(m.id);return `<button class="card${d?' done':''}${m.lab?' haslab':''}" data-m="${i}"><span class="hd"><span class="ic">${m.ic}</span><span class="st">${d?'טופל ✓':'קריאה פתוחה'}</span></span><span class="t">${m.t}</span><span class="pl">📍 ${m.pl}</span></button>`}).join('');
+ $('#grid').innerHTML=MS.map((m,i)=>{const d=S.done.includes(m.id);return `<button class="card${d?' done':''}" data-m="${i}"><span class="hd"><span class="ic">${m.ic}</span><span class="st">${d?'טופל ✓':'קריאה פתוחה'}</span></span><span class="t">${m.t}</span><span class="pl">📍 ${m.pl}</span></button>`}).join('');
 }
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)mission(+b.dataset.m,0)});
 $('#toEnd').onclick=()=>go('end');
@@ -464,15 +464,15 @@ function mission(i,k){cur=i;clearInterval(timer);const m=MS[i],el=$('#mission');
   $('#next').onclick=()=>mission(i,2)}
  if(k===2){el.innerHTML=steps(2)+`<h2>${m.ic} ${m.t}: מה קרה כאן?</h2><div class="cols"><div class="box"><ul>${m.w.map(x=>`<li>${x}</li>`).join('')}</ul>${m.il?`<div class="il"><b>בישראל:</b> ${m.il}</div>`:''}</div>
   <div class="box do"><h3>מה אנחנו יכולים לעשות?</h3><ul>${m.d.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
-  <div class="nav"><button class="btn ghost small" id="back">→ חזרה לשאלה</button><button class="btn" id="fin">${m.lab?'לסרטון! 🎬':'המשימה הושלמה ✓'}</button></div>`;
+  <div class="nav"><button class="btn ghost small" id="back">→ חזרה לשאלה</button><button class="btn" id="fin">המשימה הושלמה ✓</button></div>`;
   $('#back').onclick=()=>mission(i,1);
-  $('#fin').onclick=()=>{if(m.lab){clipFrom='mission';go('clip');return}complete()}}
+  $('#fin').onclick=()=>{complete()}}
 }
 function complete(){const m=MS[cur];if(!S.done.includes(m.id))S.done.push(m.id);save();snd.heal();go('board');
  if(S.done.length===MS.length)setTimeout(()=>go('end'),1800)}
 
 /* clip */
-let clipFrom='mission',ci=0,cT=null,cT0=0,cRem=0,cPaused=false,cSnd=[];
+let ci=0,cT=null,cT0=0,cRem=0,cPaused=false,cSnd=[];
 const TX=[70,170,270,380,600,700,760],HX=[40,95,150,205,260,315];
 function treeW(x,i){return `<g transform="translate(${x} 305)" style="--i:${i}"><rect class="stump" x="-7" y="-12" width="14" height="12" fill="#6b4a2b"/><g class="tree"><rect x="-7" y="-62" width="14" height="62" fill="#7a5532"/><circle cy="-84" r="30" fill="#2f9e55"/><circle cx="-16" cy="-68" r="20" fill="#3fbf6a"/><circle cx="16" cy="-70" r="20" fill="#28884a"/></g><circle class="puff" cy="-60" r="26" fill="#e9e3d0"/></g>`}
 function houseW(x,i){const c=['#ff7a59','#ffd23f','#c78bff','#3aa6ff','#ff9fb3','#7fe3a0'][i];return `<g transform="translate(${x} 262)" style="--i:${i}"><g class="house"><rect x="-22" y="-34" width="44" height="34" fill="${c}"/><path d="M-27-34L0-56L27-34z" fill="#8a3b2e"/><rect x="-6" y="-18" width="12" height="18" fill="#4a3a28"/><rect x="-17" y="-28" width="9" height="9" fill="#fff8c8"/></g></g>`}
@@ -562,8 +562,8 @@ $('#cplay').onclick=()=>{if(cPaused){if(cRem<=0&&tUp&&spoken){clipPlay(0);return
 $('#cmusic').onclick=()=>{MU.on=!MU.on;$('#cmusic').textContent=MU.on?'🎵 מוזיקה: פועלת':'🎵 מוזיקה: כבויה';MU.on&&!cPaused?musGo(SC[ci].m):musStop()};
 $('#cvoice').onclick=()=>{narr=!narr;voiceUI();if(!narr){tok++;try{SS.cancel()}catch(e){}spoken=true;adv()}};
 $('#cprev').onclick=()=>clipPlay(ci-1);$('#cnext').onclick=()=>clipPlay(ci+1);$('#crestart').onclick=()=>{$('#stage').innerHTML='';clipPlay(0)};
-$('#cback').onclick=()=>clipFrom==='mission'?mission(cur,2):go('board');
-$('#cdone').onclick=()=>{clipStop();clipFrom==='mission'?complete():go('board')};
+$('#cback').onclick=()=>go('cover');
+$('#cdone').onclick=()=>go('start');
 
 /* end */
 function finale(){
