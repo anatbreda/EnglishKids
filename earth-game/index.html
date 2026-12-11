@@ -125,22 +125,46 @@ p{margin:0 0 12px}
 .ctl button{min-width:56px}
 .paused *,.paused *::before{animation-play-state:paused!important}
 .stage *{transform-box:fill-box}
-.a-wave{animation:cwave 4s linear infinite}@keyframes cwave{to{transform:translateX(-200px)}}
-.a-swim{animation:cswim 11s ease-in-out forwards}@keyframes cswim{0%{transform:translate(-160px,0)}60%{transform:translate(220px,-20px)}100%{transform:translate(330px,10px)}}
-.a-bob{animation:cbob 2s ease-in-out infinite}@keyframes cbob{50%{transform:translateY(-10px)}}
-.a-drift{animation:cdrift 11s linear both}@keyframes cdrift{from{transform:translateX(300px);opacity:0}15%{opacity:.85}to{transform:translateX(-250px);opacity:.85}}
-.a-fall{transform-origin:50% 100%;animation:cfall 1.2s ease-in both}@keyframes cfall{from{transform:rotate(0)}to{transform:rotate(-88deg) translateY(10px);opacity:.0}}
-.a-fly{animation:cfly 4s ease-in both}@keyframes cfly{to{transform:translate(-500px,-260px)}}
-.a-sky{animation:csky 9s ease forwards}@keyframes csky{to{fill:#7b7f88}}
-.a-smoke{transform-origin:50% 50%;animation:csmoke 3.6s ease-out infinite both}@keyframes csmoke{from{transform:translate(0,0) scale(.4);opacity:.95}to{transform:translate(-50px,-230px) scale(2.6);opacity:0}}
-.a-temp{transform-origin:50% 100%;animation:ctemp 9s ease-in-out both}@keyframes ctemp{from{transform:scaleY(.25);fill:#ffb03b}to{transform:scaleY(1);fill:#ff3b2f}}
-.a-walk{animation:cwalk 10s ease-in both}@keyframes cwalk{to{transform:translate(300px,-30px)}}
-.a-glow{animation:cglow 1.6s ease-in-out infinite alternate}@keyframes cglow{to{opacity:.45}}
-.a-shrink{transform-origin:50% 100%;animation:cshrink 9s ease-in-out both}@keyframes cshrink{to{transform:scaleY(.42)}}
-.a-hole{transform-origin:50% 50%;animation:chole 2.5s cubic-bezier(.3,1.6,.5,1) both}@keyframes chole{from{transform:scale(0)}to{transform:scale(1)}}
-.a-pop{transform-origin:50% 50%;animation:cpop .6s ease both}@keyframes cpop{from{transform:scale(0);opacity:0}}
-.a-float{animation:cbob 3s ease-in-out infinite}
-.a-pulse{animation:cpulse 1.4s ease-in-out infinite}@keyframes cpulse{50%{transform:scale(1.06)}}
+.W{transition:filter .6s}
+.W .sky{fill:#8fd3ff;transition:fill 1.5s}.W.heat .sky{fill:#f0a36a}
+.W .sun{fill:#ffd23f;transition:fill 1.5s,transform 1.5s;transform-origin:50% 50%}.W.heat .sun{fill:#ff5a2a;transform:scale(1.7)}
+.W .mtn{fill:#7fb7a8;transition:fill 1.5s}.W.heat .mtn{fill:#b58a6a}
+.W .ground{fill:#5cc26a;transition:fill 1.5s}.W.cut .ground{fill:#9fa45a}.W.heat .ground{fill:#c4a45e}
+.W .river{fill:#2f8ee0;transition:fill 1.2s}.W.trash .river{fill:#7d6b3c}
+.W .haze{fill:#6a6a72;opacity:0;transition:opacity 1.5s}.W.fac .haze{opacity:.15}.W.road .haze{opacity:.25}.W.heat .haze{opacity:.4}.W.green .haze{opacity:0}
+.W .rb{opacity:0;transition:opacity 2s}.W.nature .rb{opacity:.75}
+.W .tree{transform-origin:50% 100%;transition:transform .45s cubic-bezier(.5,-.6,.6,1) calc(var(--i)*.3s)}.W.cut .tree{transform:scale(0)}
+.W:not(.cut) .tree{transition:transform .7s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*.25s)}
+.W .puff{opacity:0;transform-origin:50% 50%}.W.cut .puff{animation:wpuff .8s calc(var(--i)*.3s + .2s) both}@keyframes wpuff{from{opacity:.95;transform:scale(.3)}to{opacity:0;transform:scale(2.4)}}
+.W .stump{opacity:0;transition:opacity .3s calc(var(--i)*.3s + .3s)}.W.cut .stump{opacity:1}
+.W .fac{transform-origin:50% 100%;transform:translateY(40px) scale(0);transition:transform .7s cubic-bezier(.3,1.6,.5,1)}.W.fac .fac{transform:none}.W.green .fac{transform:scale(0);transition:transform .5s ease-in}
+.W .smk{opacity:0;transform-origin:50% 50%}.W.fac:not(.green) .smk{animation:csmoke 2.4s ease-out infinite}
+.W .house{transform-origin:50% 100%;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.7,.5,1) calc(var(--i)*.22s)}.W.houses .house{transform:none}
+.W .roadg{opacity:0;transition:opacity .5s}.W.road .roadg{opacity:1}
+.W .car{opacity:0}.W.road .car{opacity:1;animation:wdrive var(--t) linear infinite}@keyframes wdrive{from{transform:translateX(-160px)}to{transform:translateX(900px)}}
+.W.green .car.gas{display:none}.W .car.bus{display:none}.W.green .car.bus{display:inline}
+.W .trash{opacity:0;transform:translateY(-60px);transition:all .5s calc(var(--i)*.15s)}.W.trash .trash{opacity:1;transform:none;animation:cbob 2s ease-in-out infinite}
+.W .fish{animation:wswim 6s linear infinite}@keyframes wswim{from{transform:translateX(120px)}to{transform:translateX(-120px)}}
+.W .fishg{transition:opacity .6s,transform .6s}.W.trash .fishg{opacity:0;transform:translateY(40px)}
+.W .deer,.W .bird,.W .bfly{transition:opacity .8s,transform 1s}.W.road .deer,.W.cut .deer{opacity:0;transform:translateX(-200px)}.W.nature .deer{opacity:1;transform:none}
+.W.fac .bird{opacity:0;transform:translate(-300px,-200px)}.W.nature .bird{opacity:1;transform:none}
+.W .bfly{opacity:0}.W.nature .bfly{opacity:1;animation:cbob 1.6s ease-in-out infinite}
+.W .thermo{opacity:0;transition:opacity .5s}.W.heat .thermo{opacity:1}.W.green .thermo{opacity:0}
+.W .merc{transform-origin:50% 100%;transform:scaleY(.2);transition:transform 3s ease-in}.W.heat .merc{transform:scaleY(1)}.W.green .merc{transform:scaleY(.2)}
+.W .sol,.W .tur,.W .bin{transform-origin:50% 100%;transform:scale(0);transition:transform .6s cubic-bezier(.3,1.6,.5,1) calc(var(--i,0)*.2s + .3s)}.W.green .sol,.W.green .tur,.W.clean .bin{transform:none}
+.W .blade{transform-origin:50% 50%;animation:wspin 1.6s linear infinite}@keyframes wspin{to{transform:rotate(360deg)}}
+.W.heat:not(.stop){animation:wshake .35s infinite}@keyframes wshake{25%{transform:translate(-4px,2px)}75%{transform:translate(4px,-2px)}}
+.W.stop{filter:grayscale(.85) brightness(.8)}.W.stop *,.W.stop{animation-play-state:paused!important}
+.hud{position:absolute;top:12px;left:12px;align-items:flex-start;display:flex;flex-direction:column;gap:6px;z-index:3}
+.hud span{background:#0b1730d9;border:2px solid #ffffff33;border-radius:12px;padding:4px 12px;font-weight:900;font-size:clamp(14px,1.8vw,22px);font-variant-numeric:tabular-nums;transition:opacity .4s}
+.kin{position:absolute;inset:0;display:grid;place-items:center;z-index:4;pointer-events:none}
+.kin b{font-size:clamp(44px,8vw,104px);font-weight:900;color:#fff;-webkit-text-stroke:3px #10203d;paint-order:stroke fill;text-shadow:0 6px 0 #10203d;animation:kin 2.2s ease both;transform:rotate(-6deg)}
+.kin b.stop{background:#e8231b;-webkit-text-stroke:0;text-shadow:none;padding:.15em .5em;border:8px solid #fff;border-radius:22px;animation:kinstop 3.5s ease both}
+@keyframes kin{0%{transform:scale(0) rotate(-20deg);opacity:0}15%{transform:scale(1.25) rotate(-6deg);opacity:1}25%{transform:scale(1) rotate(-6deg)}75%{opacity:1}100%{opacity:0;transform:scale(1.1) rotate(-6deg)}}
+@keyframes kinstop{0%{transform:scale(3);opacity:0}12%{transform:scale(1);opacity:1}90%{opacity:1}100%{opacity:0}}
+.endov{position:absolute;inset:0;z-index:5;display:grid;place-items:center;align-content:center;gap:10px;background:radial-gradient(ellipse at 50% 45%,#1d3a78ee,#06101fee 70%);opacity:0;pointer-events:none;transition:opacity .8s}
+.endov.on{opacity:1}.endov .eb{width:min(40%,280px)}
+.endov h3{font-size:clamp(28px,4.4vw,56px);font-weight:900;margin:0;background:linear-gradient(90deg,var(--green),#7fe3ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* end */
 .podium{display:flex;flex-direction:column;gap:10px;margin:12px 0}
 .pod{display:flex;align-items:center;gap:14px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px 16px;font-size:22px;font-weight:800}
@@ -223,7 +247,7 @@ p{margin:0 0 12px}
   </div>
   <div class="box">
     <h3>הסרטון</h3>
-    <p>סרטון מונפש של כדקה. הוא מתנגן לבד ומקריא את הכתוביות בקול של המחשב. אם במחשב אין קול בעברית, יופיע על זה הסבר מתחת לסרטון, ואז אחד המציגים מקריא את הכתוביות. כדאי לבדוק את זה מראש על מחשב הכיתה. אפשר לעצור, לחזור ולדלג עם הכפתורים שמתחת לסרטון. הוא עובד גם בלי אינטרנט.</p>
+    <p>סרטון מונפש של כדקה, עם מוזיקה: כך האדם שינה את כדור הארץ מ-1800 ועד היום, ומה אפשר לעשות. הוא מתנגן לבד ומקריא את הכתוביות בקול של המחשב. אם במחשב אין קול בעברית, יופיע על זה הסבר מתחת לסרטון, ואז אחד המציגים מקריא את הכתוביות. כדאי לבדוק את זה מראש על מחשב הכיתה. אפשר לעצור, לחזור ולדלג עם הכפתורים שמתחת לסרטון. הוא עובד גם בלי אינטרנט.</p>
   </div>
   <div class="box">
     <h3>לפני השיעור</h3>
@@ -256,6 +280,7 @@ p{margin:0 0 12px}
       <button class="btn ghost small" id="cnext">הבא ←</button>
       <button class="btn ghost small" id="crestart">↺ מההתחלה</button>
       <button class="btn ghost small" id="cvoice">🗣️ קריינות: פועלת</button>
+      <button class="btn ghost small" id="cmusic">🎵 מוזיקה: פועלת</button>
     </div>
     <p class="mute" id="cnote" style="display:none;text-align:center;margin-top:10px"></p>
   </div>
@@ -384,7 +409,7 @@ function earth(h,face=true){const u=++EID;const t=Math.max(0,Math.min(1,h/100));
 /* navigation */
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
  $('#score').classList.toggle('on',!['start','guide','cover','clip'].includes(id));
- if(id==='board')board();if(id==='end')finale();if(id==='start')start();if(id==='cover')cover();id==='clip'?clipPlay(0):clipStop();
+ if(id==='board')board();if(id==='end')finale();if(id==='start')start();if(id==='cover')cover();if(id==='clip'){$('#stage').innerHTML='';clipPlay(0)}else{clipStop();musStop()}
  window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 
@@ -448,48 +473,73 @@ function complete(){const m=MS[cur];if(!S.done.includes(m.id))S.done.push(m.id);
 
 /* clip */
 let clipFrom='mission',ci=0,cT=null,cT0=0,cRem=0,cPaused=false,cSnd=[];
-const WAVES='<path d="M0 0q50-14 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0v40H0z"/>';
-function tree(x,d){return `<g transform="translate(${x} 330)"><rect x="-6" y="-14" width="12" height="14" fill="#6b4a2b"/><g class="a-fall" style="animation-delay:${d}s"><rect x="-6" y="-70" width="12" height="60" fill="#7a5532"/><circle cy="-92" r="34" fill="#2f9e55"/><circle cx="-18" cy="-74" r="22" fill="#3fbf6a"/><circle cx="18" cy="-76" r="22" fill="#28884a"/></g></g>`}
-function bag(x,y,d){return `<g transform="translate(${x} ${y})"><g class="a-drift" style="animation-delay:${d}s"><g class="a-bob"><path d="M-22 0q0-26 22-26t22 26z" fill="#eef6ff" opacity=".8"/><path d="M-18 0l-4 26M-8 0l2 30M4 0l-2 28M16 0l5 24" stroke="#eef6ff" stroke-width="4" opacity=".7" stroke-linecap="round"/></g></g></g>`}
-function hatch(x,y,d){return `<g transform="translate(${x} ${y})"><g class="a-walk" style="animation-delay:${d}s"><ellipse rx="9" ry="6" fill="#4a3a28"/><circle cx="10" cy="-1" r="3.5" fill="#4a3a28"/></g></g>`}
+const TX=[70,170,270,380,600,700,760],HX=[40,95,150,205,260,315];
+function treeW(x,i){return `<g transform="translate(${x} 305)" style="--i:${i}"><rect class="stump" x="-7" y="-12" width="14" height="12" fill="#6b4a2b"/><g class="tree"><rect x="-7" y="-62" width="14" height="62" fill="#7a5532"/><circle cy="-84" r="30" fill="#2f9e55"/><circle cx="-16" cy="-68" r="20" fill="#3fbf6a"/><circle cx="16" cy="-70" r="20" fill="#28884a"/></g><circle class="puff" cy="-60" r="26" fill="#e9e3d0"/></g>`}
+function houseW(x,i){const c=['#ff7a59','#ffd23f','#c78bff','#3aa6ff','#ff9fb3','#7fe3a0'][i];return `<g transform="translate(${x} 262)" style="--i:${i}"><g class="house"><rect x="-22" y="-34" width="44" height="34" fill="${c}"/><path d="M-27-34L0-56L27-34z" fill="#8a3b2e"/><rect x="-6" y="-18" width="12" height="18" fill="#4a3a28"/><rect x="-17" y="-28" width="9" height="9" fill="#fff8c8"/></g></g>`}
+function carW(c,t,d,cls,y,len){return `<g transform="translate(0 ${y})"><g class="car ${cls}" style="--t:${t}s;animation-delay:-${d}s"><rect x="0" y="-16" width="${len}" height="16" rx="5" fill="${c}"/>${len<60?`<rect x="10" y="-28" width="${len-22}" height="14" rx="5" fill="${c}"/><rect x="14" y="-25" width="${len-30}" height="8" fill="#cfeaff"/>`:`<rect x="6" y="-12" width="${len-12}" height="6" fill="#cfeaff"/>`}<circle cx="10" r="6" fill="#222"/><circle cx="${len-10}" r="6" fill="#222"/></g></g>`}
+function turW(x,i){return `<g transform="translate(${x} 250)" style="--i:${i}"><g class="tur"><rect x="-3" y="-110" width="6" height="110" fill="#eef"/><g transform="translate(0 -110)"><g class="blade"><path d="M0 0L-5-48L5-48zM0 0L48-5L48 5zM0 0L5 48L-5 48zM0 0L-48 5L-48-5z" fill="#fff"/><circle r="6" fill="#ccd"/></g></g></g></g>`}
+const RBC=['#ff5a5a','#ffa94a','#ffe14a','#5cd26a','#4aa8ff','#a77bff'];
+function world(){return `<svg id="W" class="W" viewBox="0 0 800 450">
+<rect class="sky" width="800" height="450"/>
+<g class="rb">${RBC.map((c,i)=>`<path d="M${130+i*10} 255A${270-i*10} ${230-i*10} 0 0 1 ${670-i*10} 255" fill="none" stroke="${c}" stroke-width="10"/>`).join('')}</g>
+<g transform="translate(690 70)"><circle class="sun" r="34"/></g>
+<g transform="translate(560 120)"><text class="bird" font-size="34">🐦</text></g><g transform="translate(250 90)"><text class="bird" font-size="28">🐦</text></g>
+<path class="mtn" d="M0 255L110 170L200 225L320 140L450 230L560 175L680 235L800 190V260H0z"/>
+<path class="ground" d="M0 250Q200 236 400 250T800 248V450H0z"/>
+${HX.map(houseW).join('')}
+<g transform="translate(540 255)"><g class="fac"><rect x="0" y="-60" width="150" height="60" fill="#8a5a5a"/><path d="M0-60l25-18v18l25-18v18l25-18v18" fill="#8a5a5a"/><rect x="95" y="-130" width="18" height="75" fill="#6a4545"/><rect x="125" y="-110" width="16" height="55" fill="#6a4545"/>${[0,.8,1.6].map(d=>`<circle class="smk" cx="104" cy="-136" r="16" fill="#777" style="animation-delay:${d}s"/><circle class="smk" cx="133" cy="-116" r="14" fill="#888" style="animation-delay:${d+.4}s"/>`).join('')}</g></g>
+<g transform="translate(545 255)"><g class="sol" style="--i:0">${[0,48,96].map(x=>`<path d="M${x} 0l10-34h36l-10 34z" fill="#2b5fb8" stroke="#bfe0ff" stroke-width="2"/>`).join('')}</g></g>
+${turW(465,0)}${turW(735,1)}
+<g transform="translate(450 300)"><text class="deer" font-size="54">🦌</text></g>
+<g transform="translate(330 285)"><text class="bfly" font-size="26">🦋</text></g><g transform="translate(630 280)"><text class="bfly" font-size="22">🦋</text></g>
+${TX.map(treeW).join('')}
+<g class="roadg"><rect y="318" width="800" height="34" fill="#4a4f5a"/><path d="M0 335h800" stroke="#ffd23f" stroke-width="3" stroke-dasharray="26 18"/></g>
+${carW('#e8452c',4,0,'gas',345,52)}${carW('#3aa6ff',5,2.2,'gas',333,48)}${carW('#ffd23f',3.6,1.4,'gas',345,50)}${carW('#2fd18b',6,3,'bus',345,90)}
+<path class="river" d="M0 372Q200 356 400 374T800 366V438Q600 448 400 436T0 440z"/>
+<g class="fishg">${[[300,400],[520,412],[690,396]].map(([x,y],i)=>`<g transform="translate(${x} ${y})"><g class="fish" style="animation-delay:-${i*2}s"><ellipse rx="14" ry="8" fill="#ffb03b"/><path d="M12 0l12-8v16z" fill="#ffb03b"/><circle cx="-7" cy="-2" r="2" fill="#123"/></g></g>`).join('')}</g>
+${[[120,388,'#e8452c'],[240,396,'#cfd8e3'],[380,384,'#3aa6ff'],[470,404,'#e8e8e8'],[610,390,'#e8452c'],[730,400,'#cfd8e3']].map(([x,y,c],i)=>`<g transform="translate(${x} ${y})"><g class="trash" style="--i:${i}"><rect x="-6" y="-14" width="12" height="22" rx="3" fill="${c}" transform="rotate(${i*35})"/></g></g>`).join('')}
+<g transform="translate(60 420)"><g class="bin"><text font-size="46" y="0">♻️</text></g></g>
+<rect class="haze" width="800" height="450"/>
+<g class="thermo" transform="translate(745 120)"><rect x="-14" y="0" width="28" height="200" rx="14" fill="#fff"/><circle cy="214" r="26" fill="#ff3b2f"/><rect class="merc" x="-7" y="14" width="14" height="200" fill="#ff3b2f"/></g>
+</svg><div class="hud"><span id="hyear">שנה: 1800</span><span id="hpop" style="opacity:0"></span></div><div class="kin" id="kin"></div><div class="endov" id="endov"><div class="eb">${earth(100)}</div><h3>כדור הארץ בידיים שלנו!</h3></div>`}
 const SC=[
-{d:7,cap:'זה כדור הארץ. הבית של כולנו: של האנשים, של בעלי החיים ושל הצמחים.',snd(){snd.heal()},
- html:()=>`<div class="sc"><div class="eb a-float">${earth(100)}</div></div>`},
-{d:11,cap:'בכל שנה מגיעים לים מיליוני טונות של פלסטיק. לצב, שקית במים נראית כמו מדוזה.',snd(){[0,1,2].forEach(i=>tone(196+i*30,i*.5,1.2,'sine',.08))},
- html:()=>`<svg viewBox="0 0 800 450"><rect width="800" height="160" fill="#8fd3ff"/><circle cx="660" cy="70" r="36" fill="#ffd23f"/><rect y="150" width="800" height="300" fill="#1f78c8"/><g transform="translate(0 140)"><g fill="#2a8fe0" class="a-wave">${WAVES}</g></g><rect y="380" width="800" height="70" fill="#d9c08a"/>
- ${bag(560,230,0)}${bag(700,300,2)}${bag(620,190,4)}${bag(760,250,5.5)}
- <g transform="translate(240 280)"><g class="a-swim"><g class="a-bob"><ellipse cx="0" cy="0" rx="58" ry="36" fill="#3a8a3a"/><path d="M-40-10h80M-30 12h60M0-34v68" stroke="#2c6e2c" stroke-width="4"/><circle cx="72" cy="-4" r="17" fill="#7cc46a"/><circle cx="78" cy="-9" r="3" fill="#123"/><ellipse cx="30" cy="34" rx="26" ry="9" fill="#7cc46a" transform="rotate(30 30 34)"/><ellipse cx="30" cy="-34" rx="26" ry="9" fill="#7cc46a" transform="rotate(-30 30 -34)"/></g></g></g></svg>`},
-{d:11,cap:'יערות נכרתים ונשרפים. ב-2024 נעלם בכל דקה יער בגודל 18 מגרשי כדורגל.',snd(){[2,3.4,4.8,6.2,7.6].forEach(t=>{tone(140,t+.9,.25,'square',.09);tone(90,t+1,.4,'sawtooth',.07)})},
- html:()=>`<svg viewBox="0 0 800 450"><rect width="800" height="450" fill="#a8e0ff"/><circle cx="120" cy="80" r="34" fill="#ffd23f"/><path d="M0 330q200-40 400 0t400 0v120H0z" fill="#7a5a36"/><rect y="330" width="800" height="120" fill="#7a5a36"/>
- ${[130,240,350,460,570,680].map((x,i)=>tree(x,2+i*1.2)).join('')}
- <g transform="translate(470 210)"><g class="a-fly" style="animation-delay:3s"><path d="M0 0q12-14 24 0q12-14 24 0" stroke="#203040" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>
- <g transform="translate(610 180)"><g class="a-fly" style="animation-delay:5s"><path d="M0 0q10-12 20 0q10-12 20 0" stroke="#203040" stroke-width="5" fill="none" stroke-linecap="round"/></g></g></svg>`},
-{d:11,cap:'מפעלים ומכוניות שורפים דלק. העשן עוטף את כדור הארץ כמו שמיכה, והוא מתחמם.',snd(){tone(70,0,3,'sawtooth',.05);tone(75,3,3,'sawtooth',.05);tone(80,6,3,'sawtooth',.05)},
- html:()=>`<svg viewBox="0 0 800 450"><rect width="800" height="450" fill="#8fd3ff" class="a-sky"/><rect y="360" width="800" height="90" fill="#4a5060"/>
- <g fill="#5b6478"><rect x="40" y="250" width="70" height="110"/><rect x="120" y="200" width="60" height="160"/><rect x="420" y="230" width="80" height="130"/><rect x="510" y="270" width="60" height="90"/></g>
- <g fill="#7a5a5a"><rect x="200" y="280" width="190" height="80"/><rect x="230" y="160" width="26" height="120"/><rect x="310" y="180" width="26" height="100"/></g>
- ${[0,1.2,2.4].map(d=>`<circle cx="243" cy="150" r="22" fill="#6d6d74" class="a-smoke" style="animation-delay:${d}s"/><circle cx="323" cy="170" r="20" fill="#7d7d84" class="a-smoke" style="animation-delay:${d+.6}s"/>`).join('')}
- <g fill="#333"><rect x="600" y="340" width="70" height="26" rx="8"/><circle cx="615" cy="368" r="8"/><circle cx="655" cy="368" r="8"/></g>${[0,1.5].map(d=>`<circle cx="596" cy="352" r="9" fill="#888" class="a-smoke" style="animation-delay:${d}s"/>`).join('')}
- <g transform="translate(720 70)"><rect x="-16" y="0" width="32" height="250" rx="16" fill="#fff"/><circle cy="270" r="30" fill="#ff3b2f"/><rect x="-8" y="20" width="16" height="250" fill="#ff3b2f" class="a-temp"/><text x="-28" y="20" font-size="22" fill="#fff" text-anchor="end" font-weight="800">🌡️</text></g></svg>`},
-{d:11,cap:'בלילה, גורי צבים הולכים אל האור. אורות העיר מבלבלים אותם, והם מתרחקים מהים.',snd(){[0,.4,.8,1.2].forEach(t=>tone(1568,t,.3,'sine',.05));tone(330,3,1.5,'triangle',.06);tone(294,5,1.5,'triangle',.06)},
- html:()=>`<svg viewBox="0 0 800 450"><rect width="800" height="450" fill="#0b1636"/>${[[60,40],[150,90],[260,30],[340,70],[90,140],[200,160]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}<circle cx="120" cy="70" r="26" fill="#f3f0d8"/>
- <rect y="230" width="300" height="220" fill="#0f3a6b"/><path d="M95 250h50M85 280h70M100 310h40" stroke="#f3f0d8" stroke-width="4" opacity=".6"/><path d="M260 230q60 100 40 220H800V230z" fill="#c9b07a"/>
- <g fill="#2a3352"><rect x="560" y="110" width="70" height="140"/><rect x="640" y="70" width="80" height="180"/><rect x="725" y="130" width="70" height="120"/></g>
- <g fill="#ffd23f" class="a-glow">${[[572,130],[596,130],[572,170],[596,200],[652,90],[680,90],[652,140],[680,180],[700,120],[738,150],[762,190],[738,210]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="14"/>`).join('')}</g>
- <ellipse cx="680" cy="250" rx="200" ry="40" fill="#ffd23f" opacity=".18"/><rect x="740" y="250" width="10" height="130" fill="#555"/><circle cx="745" cy="248" r="16" fill="#fff6b0" class="a-glow"/>
- ${hatch(380,330,0)}${hatch(400,360,.4)}${hatch(360,380,.8)}${hatch(420,395,1.2)}${hatch(390,410,1.6)}</svg>`},
-{d:11,cap:'לוקחים את המים של ים המלח. הוא יורד יותר ממטר בכל שנה, ובאדמה נפתחים בולענים.',snd(){tone(220,0,2,'triangle',.07);tone(196,2.5,2,'triangle',.07);tone(110,6,1.2,'sawtooth',.1);tone(70,6.2,1.5,'sine',.14)},
- html:()=>`<svg viewBox="0 0 800 450"><rect width="800" height="450" fill="#ffe3b0"/><circle cx="650" cy="80" r="40" fill="#ffb03b"/><path d="M0 200l120-90 90 60 110-100 140 110 100-60 120 80 120-40v120H0z" fill="#c98a4b"/><rect y="200" width="800" height="250" fill="#e8c48a"/>
- <path d="M150 300h500" stroke="#fff" stroke-width="5" opacity=".8"/><path d="M170 330h460" stroke="#fff" stroke-width="5" opacity=".8"/>
- <g transform="translate(0 0)"><rect x="140" y="270" width="520" height="150" rx="40" fill="#3fb3c8" class="a-shrink"/></g>
- <g transform="translate(110 380)"><ellipse rx="48" ry="16" fill="#3a2410" class="a-hole" style="animation-delay:6s"/></g><g transform="translate(700 300)"><ellipse rx="36" ry="12" fill="#3a2410" class="a-hole" style="animation-delay:7.5s"/></g>
- <g transform="translate(60 260)"><rect x="-3" y="0" width="6" height="60" fill="#555"/><rect x="-40" y="-40" width="80" height="44" rx="6" fill="#ff4b3e"/><text y="-11" fill="#fff" font-size="22" font-weight="900" text-anchor="middle">סכנה!</text></g></svg>`},
-{d:9,cap:'כדור הארץ צריך עזרה. מי מוכן לעזור לו?',snd(){[523,440,349].forEach((f,i)=>tone(f,i*.4,.6,'triangle',.12))},
- html:()=>`<div class="sc"><div class="eb a-pulse">${earth(15)}</div></div>`}
+{d:4.5,c:[],cap:'פעם, כדור הארץ היה ירוק ושקט.',m:'happy',y:1800},
+{d:4.5,c:['fac'],cap:'ואז בני האדם המציאו מכונות ומפעלים!',k:'בום!',m:'drive',y:1900},
+{d:5,c:['fac','houses'],cap:'מספר האנשים בעולם גדל מאוד.',k:'פי 8!',m:'drive',y:1970,pop:1},
+{d:4.5,c:['fac','houses','road'],cap:'כבישים, מכוניות ופקקים!',k:'ברררום!',m:'drive',y:2000},
+{d:5,c:['fac','houses','road','cut'],cap:'צריך מקום? כורתים את היער.',k:'פוף! פוף!',m:'drive',y:2010},
+{d:4.5,c:['fac','houses','road','cut','trash'],cap:'הזבל מגיע לנהר, והדגים נעלמים.',k:'איכס!',m:'drive',y:2020},
+{d:5,c:['fac','houses','road','cut','trash','heat'],cap:'והעשן מחמם את כדור הארץ!',k:'חם!!!',m:'alarm',y:2026},
+{d:3.5,c:['fac','houses','road','cut','trash','heat','stop'],cap:'רגע! עצרו!',k:'עצור!',ks:1,m:null,y:2026},
+{d:5,c:['fac','houses','road','cut','trash','green'],cap:'אבל אפשר אחרת! חשמל מהשמש ומהרוח.',k:'☀️ 💨',m:'hope',hide:1},
+{d:5,c:['fac','houses','road','green','clean'],cap:'שותלים עצים, ממחזרים ושומרים על המים.',k:'♻️',m:'hope',hide:1},
+{d:4.5,c:['fac','houses','road','green','clean','nature'],cap:'והטבע חוזר לחיים!',k:'יש!',m:'hope',hide:1},
+{d:5,c:['fac','houses','road','green','clean','nature'],cap:'כדור הארץ בידיים שלנו. בואו נעזור לו!',m:'hope',end:1,hide:1}
 ];
-function clipRender(){const c=SC[ci];$('#stage').innerHTML=c.html();$('#cap').textContent=c.cap;$('#cap').style.animation='none';void $('#cap').offsetWidth;$('#cap').style.animation='';
- $('#prog').innerHTML=SC.map((x,i)=>`<i class="${i<ci?'done':''}">${i===ci?`<b style="animation-duration:${x.d}s"></b>`:''}</i>`).join('')}
-function clipSounds(){cSnd.forEach(clearTimeout);cSnd=[];if(!mute)SC[ci].snd()}
+let yNow=1800,yAnim=null;
+function countYear(to){cancelAnimationFrame(yAnim);const from=yNow,t0=performance.now(),D=1800;const f=t=>{const k=Math.min(1,(t-t0)/D);yNow=Math.round(from+(to-from)*k);const e=$('#hyear');if(e)e.textContent='שנה: '+yNow;if(k<1)yAnim=requestAnimationFrame(f)};yAnim=requestAnimationFrame(f)}
+let popIv=null;const POP8='אנשים בעולם: יותר מ-8 מיליארד';
+function countPop(){clearInterval(popIv);const e=$('#hpop');e.style.opacity=1;let n=1;e.textContent='אנשים בעולם: מיליארד';popIv=setInterval(()=>{n++;e.textContent=n<8?`אנשים בעולם: ${n} מיליארד`:POP8;if(n>=8)clearInterval(popIv)},400)}
+function clipRender(nat){const c=SC[ci];if(!$('#W')){$('#stage').innerHTML=world();yNow=1800}
+ const W=$('#W');W.setAttribute('class','W '+c.c.join(' '));
+ const h=$('#stage .hud');h.style.opacity=c.hide?0:1;
+ if(c.y){if(ci===0||!nat){cancelAnimationFrame(yAnim);yNow=c.y;$('#hyear').textContent='שנה: '+c.y}else countYear(c.y)}
+ if(c.pop&&nat)countPop();else{clearInterval(popIv);const e=$('#hpop');e.style.opacity=ci>=2?1:0;e.textContent=POP8}
+ $('#kin').innerHTML=c.k?`<b class="${c.ks?'stop':''}">${c.k}</b>`:'';
+ $('#endov').classList.toggle('on',!!c.end);
+ $('#cap').textContent=c.cap;$('#cap').style.animation='none';void $('#cap').offsetWidth;$('#cap').style.animation='';
+ $('#prog').innerHTML=SC.map((x,i)=>`<i class="${i<ci?'done':''}">${i===ci?`<b style="animation-duration:${x.d}s"></b>`:''}</i>`).join('');
+ if(c.k&&!mute){if(c.ks){tone(880,0,.15,'square',.12);tone(440,.12,.6,'square',.12)}else if(ci===4){[0,.3,.6,.9,1.2].forEach(t=>tone(300,t+.2,.12,'triangle',.12))}else if(ci===1){tone(60,0,.6,'sine',.35)}else tone(1046,0,.15,'triangle',.08)}}
+/* music */
+let MU={on:true,mood:null,iv:null,n:0,nb:null};
+const MOODS={happy:{bpm:112,k:[0,8],h:[2,6,10,14],b:[262,330,392,523],bt:'triangle'},drive:{bpm:132,k:[0,4,8,12],h:[2,6,10,14],b:[110,110,131,98],bt:'sawtooth'},alarm:{bpm:150,k:[0,4,8,12],h:[0,2,4,6,8,10,12,14],b:[880,660,880,660],bt:'square'},hope:{bpm:118,k:[0,8],h:[4,12],b:[349,440,523,659],bt:'triangle'}};
+function hat(t){try{if(!MU.nb){MU.nb=AC.createBuffer(1,AC.sampleRate*.05,AC.sampleRate);const d=MU.nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const s=AC.createBufferSource(),g=AC.createGain(),f=AC.createBiquadFilter();f.type='highpass';f.frequency.value=7000;s.buffer=MU.nb;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);s.connect(f).connect(g).connect(AC.destination);s.start(t)}catch(e){}}
+function kick(t){try{const o=AC.createOscillator(),g=AC.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.25)}catch(e){}}
+function musStop(){clearInterval(MU.iv);MU.iv=null;MU.mood=null}
+function musGo(m){if(!m||!MU.on||mute){musStop();return}if(MU.mood===m&&MU.iv)return;musStop();MU.mood=m;MU.n=0;
+ try{AC=AC||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+ const M=MOODS[m],st=60/M.bpm/4;MU.iv=setInterval(()=>{const i=MU.n%16,t=AC.currentTime+.02;if(M.k.includes(i))kick(t);if(M.h.includes(i))hat(t);if(i%4===0)tone(M.b[(MU.n/4|0)%4],.02,st*3,M.bt,m==='alarm'?.03:.05);MU.n++},st*1000)}
+function clipSounds(){musGo(SC[ci].m)}
 let tUp=false,spoken=true,tok=0,cSafe=null,narr=true,HV=null;
 const SS=window.speechSynthesis;
 function pickVoice(){try{const v=SS.getVoices().filter(x=>/^(he|iw)/i.test(x.lang));HV=v.find(x=>/natural|online|neural/i.test(x.name))||v[0]||null}catch(e){HV=null}voiceUI()}
@@ -503,14 +553,15 @@ function speak(){const my=++tok;try{SS&&SS.cancel()}catch(e){}clearTimeout(cSafe
  u.onend=u.onerror=()=>{if(my!==tok)return;spoken=true;adv()};
  cSafe=setTimeout(()=>{if(my!==tok)return;spoken=true;adv()},SC[ci].d*1000+15000);
  try{SS.speak(u)}catch(e){spoken=true}}
-function adv(){if(!tUp||!spoken||cPaused)return;if(ci<SC.length-1)clipPlay(ci+1);else{cRem=0;cPaused=true;$('#player').classList.add('paused');$('#cplay').textContent='↺ שוב';$('#cdone').focus()}}
-function clipPlay(i){clipStop();ci=Math.max(0,Math.min(SC.length-1,i));clipRender();cRem=SC[ci].d*1000;tUp=false;cPaused=false;$('#player').classList.remove('paused');$('#cplay').textContent='⏸ עצירה';clipSounds();speak();clipRun()}
+function adv(){if(!tUp||!spoken||cPaused)return;if(ci<SC.length-1)clipPlay(ci+1,true);else{cRem=0;cPaused=true;$('#player').classList.add('paused');$('#cplay').textContent='↺ שוב';musStop();$('#cdone').focus()}}
+function clipPlay(i,nat){clipStop();ci=Math.max(0,Math.min(SC.length-1,i));clipRender(nat);cRem=SC[ci].d*1000;tUp=false;cPaused=false;$('#player').classList.remove('paused');$('#cplay').textContent='⏸ עצירה';clipSounds();speak();clipRun()}
 function clipRun(){cT0=Date.now();cT=setTimeout(()=>{tUp=true;adv()},cRem)}
-function clipPause(){clearTimeout(cT);if(!tUp)cRem-=Date.now()-cT0;cPaused=true;$('#player').classList.add('paused');$('#cplay').textContent='▶ המשך';try{SS&&SS.pause()}catch(e){}}
+function clipPause(){clearTimeout(cT);if(!tUp)cRem-=Date.now()-cT0;cPaused=true;$('#player').classList.add('paused');$('#cplay').textContent='▶ המשך';try{SS&&SS.pause()}catch(e){}musStop()}
 function clipStop(){clearTimeout(cT);clearTimeout(cSafe);tok++;cSnd.forEach(clearTimeout);try{SS&&SS.cancel()}catch(e){}}
-$('#cplay').onclick=()=>{if(cPaused){if(cRem<=0&&tUp&&spoken){clipPlay(0);return}cPaused=false;$('#player').classList.remove('paused');$('#cplay').textContent='⏸ עצירה';try{SS&&SS.resume()}catch(e){}if(!tUp)clipRun();else adv()}else clipPause()};
+$('#cplay').onclick=()=>{if(cPaused){if(cRem<=0&&tUp&&spoken){clipPlay(0);return}cPaused=false;$('#player').classList.remove('paused');$('#cplay').textContent='⏸ עצירה';try{SS&&SS.resume()}catch(e){}musGo(SC[ci].m);if(!tUp)clipRun();else adv()}else clipPause()};
+$('#cmusic').onclick=()=>{MU.on=!MU.on;$('#cmusic').textContent=MU.on?'🎵 מוזיקה: פועלת':'🎵 מוזיקה: כבויה';MU.on&&!cPaused?musGo(SC[ci].m):musStop()};
 $('#cvoice').onclick=()=>{narr=!narr;voiceUI();if(!narr){tok++;try{SS.cancel()}catch(e){}spoken=true;adv()}};
-$('#cprev').onclick=()=>clipPlay(ci-1);$('#cnext').onclick=()=>clipPlay(ci+1);$('#crestart').onclick=()=>clipPlay(0);
+$('#cprev').onclick=()=>clipPlay(ci-1);$('#cnext').onclick=()=>clipPlay(ci+1);$('#crestart').onclick=()=>{$('#stage').innerHTML='';clipPlay(0)};
 $('#cback').onclick=()=>clipFrom==='mission'?mission(cur,2):go('board');
 $('#cdone').onclick=()=>{clipStop();clipFrom==='mission'?complete():go('board')};
 
