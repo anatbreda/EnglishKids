@@ -204,7 +204,7 @@ p{margin:0 0 12px}
   <div class="top"><h2>מדריך למציגים</h2><button class="btn ghost small" data-go="start">→ חזרה</button></div>
   <div class="roles">
     <div class="box"><h3>מנחה 🎤</h3><p>קורא/ת את קריאת החירום ואת השאלה בקול, ונותן/ת לכיתה לחשוב.</p></div>
-    <div class="box"><h3>מומחה 🔬</h3><p>מסביר/ה "מה קרה כאן" ו"מה אפשר לעשות". מקריא/ה את הכתוביות בסרטון.</p></div>
+    <div class="box"><h3>מומחה 🔬</h3><p>מסביר/ה "מה קרה כאן" ו"מה אפשר לעשות".</p></div>
     <div class="box"><h3>מפעיל/ה 🖱️</h3><p>לוחץ/ת על המחשב, מפעיל/ה טיימר ומעדכן/ת ניקוד.</p></div>
   </div>
   <div class="box">
@@ -223,7 +223,7 @@ p{margin:0 0 12px}
   </div>
   <div class="box">
     <h3>הסרטון</h3>
-    <p>סרטון מונפש של כדקה, בלי קריינות. הוא מתנגן לבד, והמומחה/ית מקריא/ה בקול את הכתובית של כל סצנה. אפשר לעצור, לחזור ולדלג עם הכפתורים שמתחת לסרטון. הוא עובד גם בלי אינטרנט.</p>
+    <p>סרטון מונפש של כדקה. הוא מתנגן לבד ומקריא את הכתוביות בקול של המחשב. אם במחשב אין קול בעברית, יופיע על זה הסבר מתחת לסרטון, ואז אחד המציגים מקריא את הכתוביות. כדאי לבדוק את זה מראש על מחשב הכיתה. אפשר לעצור, לחזור ולדלג עם הכפתורים שמתחת לסרטון. הוא עובד גם בלי אינטרנט.</p>
   </div>
   <div class="box">
     <h3>לפני השיעור</h3>
@@ -255,7 +255,9 @@ p{margin:0 0 12px}
       <button class="btn small" id="cplay">⏸ עצירה</button>
       <button class="btn ghost small" id="cnext">הבא ←</button>
       <button class="btn ghost small" id="crestart">↺ מההתחלה</button>
+      <button class="btn ghost small" id="cvoice">🗣️ קריינות: פועלת</button>
     </div>
+    <p class="mute" id="cnote" style="display:none;text-align:center;margin-top:10px"></p>
   </div>
   <div class="nav" style="margin-top:14px"><button class="btn ghost small" id="cback">→ חזרה</button><button class="btn" id="cdone">ממשיכים ←</button></div>
 </div></section>
@@ -488,11 +490,26 @@ const SC=[
 function clipRender(){const c=SC[ci];$('#stage').innerHTML=c.html();$('#cap').textContent=c.cap;$('#cap').style.animation='none';void $('#cap').offsetWidth;$('#cap').style.animation='';
  $('#prog').innerHTML=SC.map((x,i)=>`<i class="${i<ci?'done':''}">${i===ci?`<b style="animation-duration:${x.d}s"></b>`:''}</i>`).join('')}
 function clipSounds(){cSnd.forEach(clearTimeout);cSnd=[];if(!mute)SC[ci].snd()}
-function clipPlay(i){clipStop();ci=Math.max(0,Math.min(SC.length-1,i));clipRender();cRem=SC[ci].d*1000;cPaused=false;$('#player').classList.remove('paused');$('#cplay').textContent='⏸ עצירה';clipSounds();clipRun()}
-function clipRun(){cT0=Date.now();cT=setTimeout(()=>{if(ci<SC.length-1)clipPlay(ci+1);else{clipPause();$('#cdone').focus()}},cRem)}
-function clipPause(){clearTimeout(cT);cRem-=Date.now()-cT0;cPaused=true;$('#player').classList.add('paused');$('#cplay').textContent='▶ המשך'}
-function clipStop(){clearTimeout(cT);cSnd.forEach(clearTimeout)}
-$('#cplay').onclick=()=>{if(cPaused){if(cRem<=0){clipPlay(0);return}cPaused=false;$('#player').classList.remove('paused');$('#cplay').textContent='⏸ עצירה';clipRun()}else clipPause()};
+let tUp=false,spoken=true,tok=0,cSafe=null,narr=true,HV=null;
+const SS=window.speechSynthesis;
+function pickVoice(){try{const v=SS.getVoices().filter(x=>/^(he|iw)/i.test(x.lang));HV=v.find(x=>/natural|online|neural/i.test(x.name))||v[0]||null}catch(e){HV=null}voiceUI()}
+function voiceUI(){const b=$('#cvoice'),n=$('#cnote');if(!b)return;
+ if(!SS||!HV){b.textContent='🗣️ אין קול עברי';b.disabled=true;n.style.display='block';n.textContent='במחשב הזה לא נמצא קול בעברית, ולכן הסרטון לא יקריא את הכתוביות. נסו לפתוח את הקובץ בדפדפן Edge, או להוסיף שפה עברית בהגדרות של Windows.'}
+ else{b.disabled=false;b.textContent=narr?'🗣️ קריינות: פועלת':'🗣️ קריינות: כבויה';n.style.display='none'}}
+if(SS){pickVoice();SS.onvoiceschanged=pickVoice}
+function speak(){const my=++tok;try{SS&&SS.cancel()}catch(e){}clearTimeout(cSafe);
+ if(!SS||!HV||!narr){spoken=true;return}
+ spoken=false;const u=new SpeechSynthesisUtterance(SC[ci].cap);u.lang=HV.lang;u.voice=HV;u.rate=.92;
+ u.onend=u.onerror=()=>{if(my!==tok)return;spoken=true;adv()};
+ cSafe=setTimeout(()=>{if(my!==tok)return;spoken=true;adv()},SC[ci].d*1000+15000);
+ try{SS.speak(u)}catch(e){spoken=true}}
+function adv(){if(!tUp||!spoken||cPaused)return;if(ci<SC.length-1)clipPlay(ci+1);else{cRem=0;cPaused=true;$('#player').classList.add('paused');$('#cplay').textContent='↺ שוב';$('#cdone').focus()}}
+function clipPlay(i){clipStop();ci=Math.max(0,Math.min(SC.length-1,i));clipRender();cRem=SC[ci].d*1000;tUp=false;cPaused=false;$('#player').classList.remove('paused');$('#cplay').textContent='⏸ עצירה';clipSounds();speak();clipRun()}
+function clipRun(){cT0=Date.now();cT=setTimeout(()=>{tUp=true;adv()},cRem)}
+function clipPause(){clearTimeout(cT);if(!tUp)cRem-=Date.now()-cT0;cPaused=true;$('#player').classList.add('paused');$('#cplay').textContent='▶ המשך';try{SS&&SS.pause()}catch(e){}}
+function clipStop(){clearTimeout(cT);clearTimeout(cSafe);tok++;cSnd.forEach(clearTimeout);try{SS&&SS.cancel()}catch(e){}}
+$('#cplay').onclick=()=>{if(cPaused){if(cRem<=0&&tUp&&spoken){clipPlay(0);return}cPaused=false;$('#player').classList.remove('paused');$('#cplay').textContent='⏸ עצירה';try{SS&&SS.resume()}catch(e){}if(!tUp)clipRun();else adv()}else clipPause()};
+$('#cvoice').onclick=()=>{narr=!narr;voiceUI();if(!narr){tok++;try{SS.cancel()}catch(e){}spoken=true;adv()}};
 $('#cprev').onclick=()=>clipPlay(ci-1);$('#cnext').onclick=()=>clipPlay(ci+1);$('#crestart').onclick=()=>clipPlay(0);
 $('#cback').onclick=()=>clipFrom==='mission'?mission(cur,2):go('board');
 $('#cdone').onclick=()=>{clipStop();clipFrom==='mission'?complete():go('board')};
