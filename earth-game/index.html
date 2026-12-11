@@ -77,7 +77,7 @@ p{margin:0 0 12px}
 .card .st{flex:none;white-space:nowrap;font-size:14px;font-weight:800;padding:4px 10px;border-radius:99px;background:rgba(255,75,62,.18);color:#ffb3ad}
 .card.done{border-color:var(--green);background:linear-gradient(160deg,#123d3a,var(--panel))}
 .card.done .st{background:rgba(47,209,139,.2);color:#8ff0c3}
-.card.haslab .t::after{content:" + ניסוי";font-size:15px;color:var(--sun);font-weight:600}
+.card.haslab .t::after{content:" + סרטון";font-size:15px;color:var(--sun);font-weight:600}
 /* mission */
 .call{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:linear-gradient(135deg,#3a1220,var(--panel));border:3px solid var(--red);border-radius:24px;padding:clamp(18px,3vw,36px);animation:ring .5s 3}
 @keyframes ring{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
@@ -109,10 +109,38 @@ p{margin:0 0 12px}
 .il{margin-top:14px;background:#2a2a10;border:2px solid var(--sun);border-radius:16px;padding:14px 16px}
 .il b{color:var(--sun)}
 .nav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin-top:22px}
-/* lab */
-.lab{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:18px}
-.lab ol li{font-size:20px;margin-bottom:12px}
-.big{font-size:clamp(70px,10vw,120px);font-weight:900;text-align:center;font-variant-numeric:tabular-nums;line-height:1}
+/* clip */
+.player{max-width:1100px;margin:0 auto}
+.stage{position:relative;aspect-ratio:16/9;max-height:60vh;margin:0 auto;border-radius:24px;overflow:hidden;background:#06101f;border:3px solid var(--line);box-shadow:0 20px 50px #0008}
+.stage>svg,.stage>.sc{position:absolute;inset:0;width:100%;height:100%}
+.stage .sc{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#1d3a78,#06101f 70%)}
+.stage .sc .eb{width:min(46%,320px)}
+.cap{min-height:2.6em;margin:12px auto 4px;text-align:center;font-size:clamp(22px,2.8vw,34px);font-weight:800;line-height:1.3;text-wrap:balance;max-width:30em;animation:in .6s ease}
+.prog{display:flex;gap:6px;margin:10px auto 0;max-width:700px}
+.prog i{flex:1;height:8px;border-radius:9px;background:#ffffff22;overflow:hidden}
+.prog i.done{background:var(--green)}
+.prog i b{display:block;height:100%;width:0;background:var(--green);animation:pfill linear forwards}
+@keyframes pfill{to{width:100%}}
+.ctl{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.ctl button{min-width:56px}
+.paused *,.paused *::before{animation-play-state:paused!important}
+.stage *{transform-box:fill-box}
+.a-wave{animation:cwave 4s linear infinite}@keyframes cwave{to{transform:translateX(-200px)}}
+.a-swim{animation:cswim 11s ease-in-out forwards}@keyframes cswim{0%{transform:translate(-160px,0)}60%{transform:translate(220px,-20px)}100%{transform:translate(330px,10px)}}
+.a-bob{animation:cbob 2s ease-in-out infinite}@keyframes cbob{50%{transform:translateY(-10px)}}
+.a-drift{animation:cdrift 11s linear both}@keyframes cdrift{from{transform:translateX(300px);opacity:0}15%{opacity:.85}to{transform:translateX(-250px);opacity:.85}}
+.a-fall{transform-origin:50% 100%;animation:cfall 1.2s ease-in both}@keyframes cfall{from{transform:rotate(0)}to{transform:rotate(-88deg) translateY(10px);opacity:.0}}
+.a-fly{animation:cfly 4s ease-in both}@keyframes cfly{to{transform:translate(-500px,-260px)}}
+.a-sky{animation:csky 9s ease forwards}@keyframes csky{to{fill:#7b7f88}}
+.a-smoke{transform-origin:50% 50%;animation:csmoke 3.6s ease-out infinite both}@keyframes csmoke{from{transform:translate(0,0) scale(.4);opacity:.95}to{transform:translate(-50px,-230px) scale(2.6);opacity:0}}
+.a-temp{transform-origin:50% 100%;animation:ctemp 9s ease-in-out both}@keyframes ctemp{from{transform:scaleY(.25);fill:#ffb03b}to{transform:scaleY(1);fill:#ff3b2f}}
+.a-walk{animation:cwalk 10s ease-in both}@keyframes cwalk{to{transform:translate(300px,-30px)}}
+.a-glow{animation:cglow 1.6s ease-in-out infinite alternate}@keyframes cglow{to{opacity:.45}}
+.a-shrink{transform-origin:50% 100%;animation:cshrink 9s ease-in-out both}@keyframes cshrink{to{transform:scaleY(.42)}}
+.a-hole{transform-origin:50% 50%;animation:chole 2.5s cubic-bezier(.3,1.6,.5,1) both}@keyframes chole{from{transform:scale(0)}to{transform:scale(1)}}
+.a-pop{transform-origin:50% 50%;animation:cpop .6s ease both}@keyframes cpop{from{transform:scale(0);opacity:0}}
+.a-float{animation:cbob 3s ease-in-out infinite}
+.a-pulse{animation:cpulse 1.4s ease-in-out infinite}@keyframes cpulse{50%{transform:scale(1.06)}}
 /* end */
 .podium{display:flex;flex-direction:column;gap:10px;margin:12px 0}
 .pod{display:flex;align-items:center;gap:14px;background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:12px 16px;font-size:22px;font-weight:800}
@@ -135,8 +163,8 @@ p{margin:0 0 12px}
 .gd .box{margin-bottom:14px}
 .roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .src{font-size:14px;color:var(--mute)}.src a{color:#9fd0ff}
-@media(max-width:860px){.hero,.cols,.lab{grid-template-columns:1fr}.roles{grid-template-columns:1fr}.earthbox{max-width:300px}}
-@media(max-width:600px){.opts,.names{grid-template-columns:1fr}.call{grid-template-columns:1fr;text-align:center}body{font-size:17px}}
+@media(max-width:860px){.hero,.cols{grid-template-columns:1fr}.roles{grid-template-columns:1fr}.earthbox{max-width:300px}}
+@media(max-width:600px){.wrap{padding-bottom:260px}.opts,.names{grid-template-columns:1fr}.call{grid-template-columns:1fr;text-align:center}body{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -176,7 +204,7 @@ p{margin:0 0 12px}
   <div class="top"><h2>מדריך למציגים</h2><button class="btn ghost small" data-go="start">→ חזרה</button></div>
   <div class="roles">
     <div class="box"><h3>מנחה 🎤</h3><p>קורא/ת את קריאת החירום ואת השאלה בקול, ונותן/ת לכיתה לחשוב.</p></div>
-    <div class="box"><h3>מומחה 🔬</h3><p>מסביר/ה "מה קרה כאן" ו"מה אפשר לעשות". מוביל/ה את הניסוי.</p></div>
+    <div class="box"><h3>מומחה 🔬</h3><p>מסביר/ה "מה קרה כאן" ו"מה אפשר לעשות". מקריא/ה את הכתוביות בסרטון.</p></div>
     <div class="box"><h3>מפעיל/ה 🖱️</h3><p>לוחץ/ת על המחשב, מפעיל/ה טיימר ומעדכן/ת ניקוד.</p></div>
   </div>
   <div class="box">
@@ -191,12 +219,11 @@ p{margin:0 0 12px}
   </div>
   <div class="box">
     <h3>זמנים (בערך 13 דקות)</h3>
-    <p>פתיחה: דקה. כל משימה: דקה וחצי. ניסוי: 3 דקות. סיכום: דקה. <b>אם הזמן קצר, מדלגים על משימה או שתיים</b> ולוחצים "לסיום" בלוח.</p>
+    <p>פתיחה: דקה. כל משימה: דקה וחצי. סרטון: דקה וחצי. סיכום: דקה. <b>אם הזמן קצר, מדלגים על משימה או שתיים</b> ולוחצים "לסיום" בלוח.</p>
   </div>
   <div class="box">
-    <h3>להכין לניסוי (מגש אחד)</h3>
-    <p>קערה שקופה עם מים · שמן מאכל מעורבב עם כפית קקאו (שייראה כמו נפט) · כפית · ספוג · כדורי צמר גפן · מגבות נייר.</p>
-    <p class="mute">טיפ: מערבבים את השמן והקקאו בבית בכוס סגורה. מניחים מגבת מתחת לקערה.</p>
+    <h3>הסרטון</h3>
+    <p>סרטון מונפש של כדקה, בלי קריינות. הוא מתנגן לבד, והמומחה/ית מקריא/ה בקול את הכתובית של כל סצנה. אפשר לעצור, לחזור ולדלג עם הכפתורים שמתחת לסרטון. הוא עובד גם בלי אינטרנט.</p>
   </div>
   <div class="box">
     <h3>לפני השיעור</h3>
@@ -217,21 +244,20 @@ p{margin:0 0 12px}
 <!-- MISSION -->
 <section class="screen" id="s-mission"><div class="wrap" id="mission"></div></section>
 
-<!-- LAB -->
-<section class="screen" id="s-lab"><div class="wrap">
-  <div class="siren"><i></i> עצירה לניסוי</div>
-  <h2>דליפת נפט בים! כמה קשה לנקות?</h2>
-  <p class="lead">ב-2021 זפת מספינה לכלכה את רוב החופים בישראל. בואו נראה כמה קשה לנקות.</p>
-  <div class="lab">
-    <div class="box"><ol>
-      <li>שופכים את ה"נפט" לקערת המים. <b>מה קורה לו?</b> (הוא צף ומתפשט על פני המים)</li>
-      <li>מתנדב/ת מהכיתה מנסה לאסוף אותו בכפית. יש 60 שניות!</li>
-      <li>מתנדב/ת נוסף/ת מנסה עם ספוג וצמר גפן. האם הצליח לנקות הכל?</li>
-    </ol>
-    <div class="il"><b>מסקנה:</b> קל מאוד ללכלך, וקשה מאוד לנקות, ואף פעם לא עד הסוף.</div></div>
-    <div class="box" style="text-align:center"><h3>טיימר ניקוי</h3><div class="big" id="labclock">60</div><p></p><button class="btn" id="labgo">הפעלה ▶</button></div>
+<!-- CLIP -->
+<section class="screen" id="s-clip"><div class="wrap" style="padding-bottom:24px">
+  <div class="player" id="player">
+    <div class="stage" id="stage"></div>
+    <div class="cap" id="cap"></div>
+    <div class="prog" id="prog"></div>
+    <div class="ctl">
+      <button class="btn ghost small" id="cprev">→ הקודם</button>
+      <button class="btn small" id="cplay">⏸ עצירה</button>
+      <button class="btn ghost small" id="cnext">הבא ←</button>
+      <button class="btn ghost small" id="crestart">↺ מההתחלה</button>
+    </div>
   </div>
-  <div class="nav"><span></span><button class="btn" id="labdone">סיימנו את הניסוי ←</button></div>
+  <div class="nav" style="margin-top:14px"><button class="btn ghost small" id="cback">→ חזרה</button><button class="btn" id="cdone">ממשיכים ←</button></div>
 </div></section>
 
 <!-- END -->
@@ -355,8 +381,8 @@ function earth(h,face=true){const u=++EID;const t=Math.max(0,Math.min(1,h/100));
 
 /* navigation */
 function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
- $('#score').classList.toggle('on',!['start','guide','cover'].includes(id));
- if(id==='board')board();if(id==='end')finale();if(id==='start')start();if(id==='cover')cover();
+ $('#score').classList.toggle('on',!['start','guide','cover','clip'].includes(id));
+ if(id==='board')board();if(id==='end')finale();if(id==='start')start();if(id==='cover')cover();id==='clip'?clipPlay(0):clipStop();
  window.scrollTo(0,0)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 
@@ -411,17 +437,65 @@ function mission(i,k){cur=i;clearInterval(timer);const m=MS[i],el=$('#mission');
   $('#next').onclick=()=>mission(i,2)}
  if(k===2){el.innerHTML=steps(2)+`<h2>${m.ic} ${m.t}: מה קרה כאן?</h2><div class="cols"><div class="box"><ul>${m.w.map(x=>`<li>${x}</li>`).join('')}</ul>${m.il?`<div class="il"><b>בישראל:</b> ${m.il}</div>`:''}</div>
   <div class="box do"><h3>מה אנחנו יכולים לעשות?</h3><ul>${m.d.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
-  <div class="nav"><button class="btn ghost small" id="back">→ חזרה לשאלה</button><button class="btn" id="fin">${m.lab?'לניסוי! 🧪':'המשימה הושלמה ✓'}</button></div>`;
+  <div class="nav"><button class="btn ghost small" id="back">→ חזרה לשאלה</button><button class="btn" id="fin">${m.lab?'לסרטון! 🎬':'המשימה הושלמה ✓'}</button></div>`;
   $('#back').onclick=()=>mission(i,1);
-  $('#fin').onclick=()=>{if(m.lab){go('lab');return}complete()}}
+  $('#fin').onclick=()=>{if(m.lab){clipFrom='mission';go('clip');return}complete()}}
 }
 function complete(){const m=MS[cur];if(!S.done.includes(m.id))S.done.push(m.id);save();snd.heal();go('board');
  if(S.done.length===MS.length)setTimeout(()=>go('end'),1800)}
 
-/* lab */
-let lt=null;
-$('#labgo').onclick=()=>{let n=60;clearInterval(lt);const c=$('#labclock');c.textContent=n;lt=setInterval(()=>{n--;c.textContent=n;if(n<=5&&n>0)snd.tick();if(n<=0){clearInterval(lt);c.textContent='0';snd.bell()}},1000)};
-$('#labdone').onclick=()=>{clearInterval(lt);$('#labclock').textContent='60';complete()};
+/* clip */
+let clipFrom='mission',ci=0,cT=null,cT0=0,cRem=0,cPaused=false,cSnd=[];
+const WAVES='<path d="M0 0q50-14 100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0t100 0v40H0z"/>';
+function tree(x,d){return `<g transform="translate(${x} 330)"><rect x="-6" y="-14" width="12" height="14" fill="#6b4a2b"/><g class="a-fall" style="animation-delay:${d}s"><rect x="-6" y="-70" width="12" height="60" fill="#7a5532"/><circle cy="-92" r="34" fill="#2f9e55"/><circle cx="-18" cy="-74" r="22" fill="#3fbf6a"/><circle cx="18" cy="-76" r="22" fill="#28884a"/></g></g>`}
+function bag(x,y,d){return `<g transform="translate(${x} ${y})"><g class="a-drift" style="animation-delay:${d}s"><g class="a-bob"><path d="M-22 0q0-26 22-26t22 26z" fill="#eef6ff" opacity=".8"/><path d="M-18 0l-4 26M-8 0l2 30M4 0l-2 28M16 0l5 24" stroke="#eef6ff" stroke-width="4" opacity=".7" stroke-linecap="round"/></g></g></g>`}
+function hatch(x,y,d){return `<g transform="translate(${x} ${y})"><g class="a-walk" style="animation-delay:${d}s"><ellipse rx="9" ry="6" fill="#4a3a28"/><circle cx="10" cy="-1" r="3.5" fill="#4a3a28"/></g></g>`}
+const SC=[
+{d:7,cap:'זה כדור הארץ. הבית של כולנו: של האנשים, של בעלי החיים ושל הצמחים.',snd(){snd.heal()},
+ html:()=>`<div class="sc"><div class="eb a-float">${earth(100)}</div></div>`},
+{d:11,cap:'בכל שנה מגיעים לים מיליוני טונות של פלסטיק. לצב, שקית במים נראית כמו מדוזה.',snd(){[0,1,2].forEach(i=>tone(196+i*30,i*.5,1.2,'sine',.08))},
+ html:()=>`<svg viewBox="0 0 800 450"><rect width="800" height="160" fill="#8fd3ff"/><circle cx="660" cy="70" r="36" fill="#ffd23f"/><rect y="150" width="800" height="300" fill="#1f78c8"/><g transform="translate(0 140)"><g fill="#2a8fe0" class="a-wave">${WAVES}</g></g><rect y="380" width="800" height="70" fill="#d9c08a"/>
+ ${bag(560,230,0)}${bag(700,300,2)}${bag(620,190,4)}${bag(760,250,5.5)}
+ <g transform="translate(240 280)"><g class="a-swim"><g class="a-bob"><ellipse cx="0" cy="0" rx="58" ry="36" fill="#3a8a3a"/><path d="M-40-10h80M-30 12h60M0-34v68" stroke="#2c6e2c" stroke-width="4"/><circle cx="72" cy="-4" r="17" fill="#7cc46a"/><circle cx="78" cy="-9" r="3" fill="#123"/><ellipse cx="30" cy="34" rx="26" ry="9" fill="#7cc46a" transform="rotate(30 30 34)"/><ellipse cx="30" cy="-34" rx="26" ry="9" fill="#7cc46a" transform="rotate(-30 30 -34)"/></g></g></g></svg>`},
+{d:11,cap:'יערות נכרתים ונשרפים. ב-2024 נעלם בכל דקה יער בגודל 18 מגרשי כדורגל.',snd(){[2,3.4,4.8,6.2,7.6].forEach(t=>{tone(140,t+.9,.25,'square',.09);tone(90,t+1,.4,'sawtooth',.07)})},
+ html:()=>`<svg viewBox="0 0 800 450"><rect width="800" height="450" fill="#a8e0ff"/><circle cx="120" cy="80" r="34" fill="#ffd23f"/><path d="M0 330q200-40 400 0t400 0v120H0z" fill="#7a5a36"/><rect y="330" width="800" height="120" fill="#7a5a36"/>
+ ${[130,240,350,460,570,680].map((x,i)=>tree(x,2+i*1.2)).join('')}
+ <g transform="translate(470 210)"><g class="a-fly" style="animation-delay:3s"><path d="M0 0q12-14 24 0q12-14 24 0" stroke="#203040" stroke-width="5" fill="none" stroke-linecap="round"/></g></g>
+ <g transform="translate(610 180)"><g class="a-fly" style="animation-delay:5s"><path d="M0 0q10-12 20 0q10-12 20 0" stroke="#203040" stroke-width="5" fill="none" stroke-linecap="round"/></g></g></svg>`},
+{d:11,cap:'מפעלים ומכוניות שורפים דלק. העשן עוטף את כדור הארץ כמו שמיכה, והוא מתחמם.',snd(){tone(70,0,3,'sawtooth',.05);tone(75,3,3,'sawtooth',.05);tone(80,6,3,'sawtooth',.05)},
+ html:()=>`<svg viewBox="0 0 800 450"><rect width="800" height="450" fill="#8fd3ff" class="a-sky"/><rect y="360" width="800" height="90" fill="#4a5060"/>
+ <g fill="#5b6478"><rect x="40" y="250" width="70" height="110"/><rect x="120" y="200" width="60" height="160"/><rect x="420" y="230" width="80" height="130"/><rect x="510" y="270" width="60" height="90"/></g>
+ <g fill="#7a5a5a"><rect x="200" y="280" width="190" height="80"/><rect x="230" y="160" width="26" height="120"/><rect x="310" y="180" width="26" height="100"/></g>
+ ${[0,1.2,2.4].map(d=>`<circle cx="243" cy="150" r="22" fill="#6d6d74" class="a-smoke" style="animation-delay:${d}s"/><circle cx="323" cy="170" r="20" fill="#7d7d84" class="a-smoke" style="animation-delay:${d+.6}s"/>`).join('')}
+ <g fill="#333"><rect x="600" y="340" width="70" height="26" rx="8"/><circle cx="615" cy="368" r="8"/><circle cx="655" cy="368" r="8"/></g>${[0,1.5].map(d=>`<circle cx="596" cy="352" r="9" fill="#888" class="a-smoke" style="animation-delay:${d}s"/>`).join('')}
+ <g transform="translate(720 70)"><rect x="-16" y="0" width="32" height="250" rx="16" fill="#fff"/><circle cy="270" r="30" fill="#ff3b2f"/><rect x="-8" y="20" width="16" height="250" fill="#ff3b2f" class="a-temp"/><text x="-28" y="20" font-size="22" fill="#fff" text-anchor="end" font-weight="800">🌡️</text></g></svg>`},
+{d:11,cap:'בלילה, גורי צבים הולכים אל האור. אורות העיר מבלבלים אותם, והם מתרחקים מהים.',snd(){[0,.4,.8,1.2].forEach(t=>tone(1568,t,.3,'sine',.05));tone(330,3,1.5,'triangle',.06);tone(294,5,1.5,'triangle',.06)},
+ html:()=>`<svg viewBox="0 0 800 450"><rect width="800" height="450" fill="#0b1636"/>${[[60,40],[150,90],[260,30],[340,70],[90,140],[200,160]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff"/>`).join('')}<circle cx="120" cy="70" r="26" fill="#f3f0d8"/>
+ <rect y="230" width="300" height="220" fill="#0f3a6b"/><path d="M95 250h50M85 280h70M100 310h40" stroke="#f3f0d8" stroke-width="4" opacity=".6"/><path d="M260 230q60 100 40 220H800V230z" fill="#c9b07a"/>
+ <g fill="#2a3352"><rect x="560" y="110" width="70" height="140"/><rect x="640" y="70" width="80" height="180"/><rect x="725" y="130" width="70" height="120"/></g>
+ <g fill="#ffd23f" class="a-glow">${[[572,130],[596,130],[572,170],[596,200],[652,90],[680,90],[652,140],[680,180],[700,120],[738,150],[762,190],[738,210]].map(([x,y])=>`<rect x="${x}" y="${y}" width="14" height="14"/>`).join('')}</g>
+ <ellipse cx="680" cy="250" rx="200" ry="40" fill="#ffd23f" opacity=".18"/><rect x="740" y="250" width="10" height="130" fill="#555"/><circle cx="745" cy="248" r="16" fill="#fff6b0" class="a-glow"/>
+ ${hatch(380,330,0)}${hatch(400,360,.4)}${hatch(360,380,.8)}${hatch(420,395,1.2)}${hatch(390,410,1.6)}</svg>`},
+{d:11,cap:'לוקחים את המים של ים המלח. הוא יורד יותר ממטר בכל שנה, ובאדמה נפתחים בולענים.',snd(){tone(220,0,2,'triangle',.07);tone(196,2.5,2,'triangle',.07);tone(110,6,1.2,'sawtooth',.1);tone(70,6.2,1.5,'sine',.14)},
+ html:()=>`<svg viewBox="0 0 800 450"><rect width="800" height="450" fill="#ffe3b0"/><circle cx="650" cy="80" r="40" fill="#ffb03b"/><path d="M0 200l120-90 90 60 110-100 140 110 100-60 120 80 120-40v120H0z" fill="#c98a4b"/><rect y="200" width="800" height="250" fill="#e8c48a"/>
+ <path d="M150 300h500" stroke="#fff" stroke-width="5" opacity=".8"/><path d="M170 330h460" stroke="#fff" stroke-width="5" opacity=".8"/>
+ <g transform="translate(0 0)"><rect x="140" y="270" width="520" height="150" rx="40" fill="#3fb3c8" class="a-shrink"/></g>
+ <g transform="translate(110 380)"><ellipse rx="48" ry="16" fill="#3a2410" class="a-hole" style="animation-delay:6s"/></g><g transform="translate(700 300)"><ellipse rx="36" ry="12" fill="#3a2410" class="a-hole" style="animation-delay:7.5s"/></g>
+ <g transform="translate(60 260)"><rect x="-3" y="0" width="6" height="60" fill="#555"/><rect x="-40" y="-40" width="80" height="44" rx="6" fill="#ff4b3e"/><text y="-11" fill="#fff" font-size="22" font-weight="900" text-anchor="middle">סכנה!</text></g></svg>`},
+{d:9,cap:'כדור הארץ צריך עזרה. מי מוכן לעזור לו?',snd(){[523,440,349].forEach((f,i)=>tone(f,i*.4,.6,'triangle',.12))},
+ html:()=>`<div class="sc"><div class="eb a-pulse">${earth(15)}</div></div>`}
+];
+function clipRender(){const c=SC[ci];$('#stage').innerHTML=c.html();$('#cap').textContent=c.cap;$('#cap').style.animation='none';void $('#cap').offsetWidth;$('#cap').style.animation='';
+ $('#prog').innerHTML=SC.map((x,i)=>`<i class="${i<ci?'done':''}">${i===ci?`<b style="animation-duration:${x.d}s"></b>`:''}</i>`).join('')}
+function clipSounds(){cSnd.forEach(clearTimeout);cSnd=[];if(!mute)SC[ci].snd()}
+function clipPlay(i){clipStop();ci=Math.max(0,Math.min(SC.length-1,i));clipRender();cRem=SC[ci].d*1000;cPaused=false;$('#player').classList.remove('paused');$('#cplay').textContent='⏸ עצירה';clipSounds();clipRun()}
+function clipRun(){cT0=Date.now();cT=setTimeout(()=>{if(ci<SC.length-1)clipPlay(ci+1);else{clipPause();$('#cdone').focus()}},cRem)}
+function clipPause(){clearTimeout(cT);cRem-=Date.now()-cT0;cPaused=true;$('#player').classList.add('paused');$('#cplay').textContent='▶ המשך'}
+function clipStop(){clearTimeout(cT);cSnd.forEach(clearTimeout)}
+$('#cplay').onclick=()=>{if(cPaused){if(cRem<=0){clipPlay(0);return}cPaused=false;$('#player').classList.remove('paused');$('#cplay').textContent='⏸ עצירה';clipRun()}else clipPause()};
+$('#cprev').onclick=()=>clipPlay(ci-1);$('#cnext').onclick=()=>clipPlay(ci+1);$('#crestart').onclick=()=>clipPlay(0);
+$('#cback').onclick=()=>clipFrom==='mission'?mission(cur,2):go('board');
+$('#cdone').onclick=()=>{clipStop();clipFrom==='mission'?complete():go('board')};
 
 /* end */
 function finale(){
@@ -436,7 +510,8 @@ function finale(){
 }
 $('#reset').onclick=()=>{S.scores=[0,0,0,0];S.done=[];save();go('cover')};
 
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!['s-start','s-cover'].some(x=>$('#'+x).classList.contains('on')))go('board')});
+document.addEventListener('keydown',e=>{if(e.key===' '&&$('#s-clip').classList.contains('on')&&!e.target.closest('button,input')){e.preventDefault();$('#cplay').click();return}
+ if(e.key==='Escape'&&!['s-start','s-cover'].some(x=>$('#'+x).classList.contains('on')))go('board')});
 scores();start();cover();
 }
 </script>
